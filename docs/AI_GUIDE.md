@@ -12,15 +12,19 @@
 
 ## Какая модель для чего
 
-| № | Задача | Модель в Krea | Запасная |
+**Бесплатный вариант** (основной):
+
+| № | Задача | Где | Запасной |
 |---|---|---|---|
-| 1 | Локации (мастер) | Nano Banana | GPT Image |
-| 2 | Слои локаций | Flux Kontext | Nano Banana |
-| 3 | Починка старых спрайтов (шахматка) | Flux Kontext | Nano Banana |
-| 4 | Новые персонажи | GPT Image | Nano Banana |
-| 5 | Портрет Рассказчицы | GPT Image | Nano Banana |
-| 6 | Предметы | GPT Image | Nano Banana |
-| 7 | Музыка | Suno | — |
+| 1 | Локации (мастер) | Google AI Studio (aistudio.google.com), модель с «Image» / Nano Banana, формат 21:9 | приложение Gemini |
+| 2 | Слои локаций | **не делать** — вырезает Claude | — |
+| 3 | Починка старых спрайтов | **сначала Claude**; если не выйдет — приложение Gemini | — |
+| 4 | Новые персонажи | приложение Gemini | ChatGPT / Microsoft Copilot (бесплатно) |
+| 5 | Портрет Рассказчицы | приложение Gemini | ChatGPT / Copilot |
+| 6 | Предметы | приложение Gemini | ChatGPT / Copilot |
+| 7 | Музыка | Suno, бесплатный тариф | — |
+
+Платный вариант (Krea): 1 → Nano Banana, 2–3 → Flux Kontext, 4–6 → GPT Image.
 
 ---
 
