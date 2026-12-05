@@ -58,14 +58,16 @@ no UI, no frame, no watermark, no depth-of-field blur, no vignette, no fog over 
 Crisp pixels, clean pixel-art shading, light from the left.
 ```
 
-**city_master.png**
+**city_master.png** — город в стиле «Атаки титанов» (здесь Леви и Человек-паук)
 ```
-MIDGROUND: a row of Soviet-era panel apartment buildings with warm lit windows, small shops on the
-ground floors, trees along the sidewalk, snowy mountains far behind, like Bishkek
-SCENE: cozy evening street of a Central Asian city. The walkable strip is a wide clean sidewalk.
-Along it: a tall street lamp post on the left third, a bus stop shelter in the middle, a small
-grocery store front with a door and a window on the right third (blank sign, no text), two empty
-public trash bins, a bench. Overhead wires between poles. Street lights turning on.
+MIDGROUND: rows of tall European medieval half-timbered houses with stone ground floors, red tile
+roofs, chimneys, a church bell tower; behind the town a COLOSSAL stone defensive wall (about 50 m
+tall) running across the whole width, its top lit by the evening sun
+SCENE: walled medieval town in the style of the anime Attack on Titan, at golden-hour evening.
+The walkable strip is a wide cobblestone street. Along it: an iron street lantern on the left third,
+a stack of wooden crates and barrels near a house in the middle, a small market stall with an
+awning on the right third, a well, a wooden bench. Laundry ropes stretched between upper windows.
+Warm windows starting to light up. Clean but lived-in streets.
 ```
 
 **park_master.png**
@@ -107,7 +109,7 @@ naturally continue the sky and mountains in their place. Same image size, same p
 
 **city_mid.png** — в скобках перечислить, что в середине (деревья / дома / фонтан):
 ```
-Edit the attached image. Keep ONLY the midground elements (buildings, trees) exactly as they are, same
+Edit the attached image. Keep ONLY the midground elements (houses, wall / trees, fountain) exactly as they are, same
 positions and size. Replace EVERYTHING else with flat solid #FF00FF magenta. Hard clean edges, no glow,
 no haze, no shadows on the magenta.
 ```
