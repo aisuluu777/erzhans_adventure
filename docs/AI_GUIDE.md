@@ -31,7 +31,7 @@
 ## 1. Локации — мастер
 
 Модель: **Nano Banana**. Формат: самый широкий (21:9, иначе 16:9). Разрешение: максимум. Референс: комната.
-Четыре локации — один шаблон, меняется только блок `MIDGROUND` + `SCENE`.
+Три локации (город, парк, праздник) — один шаблон, меняется только блок `MIDGROUND` + `SCENE`.
 
 ```
 Detailed pixel art background for a 2D side-view adventure game, in EXACTLY the same art style,
@@ -56,15 +56,6 @@ SCENE: {SCENE}
 RULES: no people, no characters, no animals, no text, no letters, no logos, no signs with writing,
 no UI, no frame, no watermark, no depth-of-field blur, no vignette, no fog over the walkable strip.
 Crisp pixels, clean pixel-art shading, light from the left.
-```
-
-**forest_master.png**
-```
-MIDGROUND: dense tall pine and birch trees, mossy rocks
-SCENE: calm forest clearing at dusk in the mountains of Kyrgyzstan. A small stream in the far
-background. On the right side of the walkable strip a large EMPTY grassy clearing big enough for a
-big dragon to sit. Along the strip, natural hiding spots: a hollow fallen log, a pile of rocks,
-a dense bush, an old tree stump with roots. Warm last sunlight between the trees.
 ```
 
 **city_master.png**
@@ -105,33 +96,33 @@ strip, same style and lighting. Keep the existing part identical.
 
 ## 2. Слои локаций
 
-Модель: **Flux Kontext**. Приложить мастер. Для каждой локации — 4 файла (`forest_` → `city_`, `park_`, `party_`).
+Модель: **Flux Kontext**. Приложить мастер. Для каждой локации — 4 файла (`city_` → `park_`, `party_`).
 Минимум, если нет времени: только **…_front.png**.
 
-**forest_sky.png**
+**city_sky.png**
 ```
 Edit the attached image. Keep ONLY the sky and the distant mountains. Remove everything closer and
 naturally continue the sky and mountains in their place. Same image size, same positions, same style.
 ```
 
-**forest_mid.png** — в скобках перечислить, что в середине (деревья / дома / фонтан):
+**city_mid.png** — в скобках перечислить, что в середине (деревья / дома / фонтан):
 ```
-Edit the attached image. Keep ONLY the midground elements (trees, rocks) exactly as they are, same
+Edit the attached image. Keep ONLY the midground elements (buildings, trees) exactly as they are, same
 positions and size. Replace EVERYTHING else with flat solid #FF00FF magenta. Hard clean edges, no glow,
 no haze, no shadows on the magenta.
 ```
 
-**forest_ground.png**
+**city_ground.png**
 ```
 Edit the attached image. Remove ONLY the small foreground elements at the bottom edge and corners
-(grass tufts, leaves, branches) and naturally continue the ground behind them. Keep everything else
+(small foreground details) and naturally continue the ground behind them. Keep everything else
 identical. Same image size.
 ```
 
-**forest_front.png**
+**city_front.png**
 ```
 Edit the attached image. Keep ONLY the small foreground elements touching the bottom edge and corners
-(grass tufts, leaves, branches) exactly as they are, same positions and size. Replace EVERYTHING else
+(small foreground details) exactly as they are, same positions and size. Replace EVERYTHING else
 with flat solid #FF00FF magenta. Hard clean edges, no glow, no transparency, no shadows on the magenta.
 ```
 
@@ -159,7 +150,7 @@ Do not change the characters at all: same pixels, same poses, same positions, sa
 ## 4. Новые персонажи (стоят на месте, только idle)
 
 Модель: **GPT Image**. Приложить спрайт Эржана (`Erzhan-sprite.jpeg`).
-Файлы: `toothless_idle.png`, `levi_idle.png`, `spiderman_idle.png`.
+Файлы: `levi_idle.png`, `spiderman_idle.png`.
 
 ```
 Pixel art character sprite sheet in exactly the same art style, detail level, proportions and
@@ -171,7 +162,6 @@ flat solid #FF00FF magenta background. No shadows, no text, no grid.
 ```
 
 `{CHARACTER}`:
-- `Toothless, the black Night Fury dragon from How to Train Your Dragon, sitting, big green eyes`
 - `Levi Ackerman from Attack on Titan in Survey Corps uniform with green cloak, arms crossed, annoyed face`
 - `Spider-Man in the classic red and blue suit, friendly pose`
 
@@ -198,8 +188,7 @@ otherwise flat solid #FF00FF magenta. No text.
 Pixel art game item icons, same art style and detail as the attached reference, arranged in a grid
 with lots of empty space between them, each item separate and not touching:
 a bottle of cola; a torn notebook page with handwritten phone numbers; two hot dogs;
-a black plastic gym pass card; a glowing blue crystal; a gold coin; a small toy (wooden toy dragon);
-a crumpled paper ball; an empty can; a banana peel; a plastic bag; a dirty sock;
+a black plastic gym pass card; a crumpled paper ball; an empty can; a banana peel; a plastic bag; a dirty sock;
 a red balloon; a yellow balloon; a blue balloon; a wrapped gift box.
 Transparent background (real PNG alpha), otherwise flat solid #FF00FF magenta.
 No text, no shadows, no grid lines.
@@ -214,7 +203,6 @@ No text, no shadows, no grid lines.
 | Файл | Style of Music |
 |---|---|
 | `music_home.mp3` | `lo-fi chiptune, cozy evening, soft piano, warm, calm, loopable, instrumental` |
-| `music_forest.mp3` | `chiptune ambient, mysterious forest, flute, gentle, calm, loopable, instrumental` |
 | `music_city.mp3` | `chiptune, upbeat city evening, light funk bass, cheerful, loopable, instrumental` |
 | `music_park.mp3` | `lo-fi chiptune, warm friendly, acoustic guitar, happy, loopable, instrumental` |
 | `music_party.mp3` | `festive chiptune pop, birthday celebration, joyful, uplifting` (со словами — текст напишет Claude) |
@@ -223,9 +211,9 @@ No text, no shadows, no grid lines.
 
 ## Что прислать в чат
 
-1. `forest_*`, `city_*`, `park_*`, `party_*` (мастер + слои)
+1. `city_*`, `park_*`, `party_*` (мастер + слои)
 2. `erzhan_sheet`, `elhan_sheet`, `elhan_idle`, `ramazan_sheet`, `ramazan_idle`
-3. `toothless_idle`, `levi_idle`, `spiderman_idle`, `narrator_portrait`
+3. `levi_idle`, `spiderman_idle`, `narrator_portrait`
 4. `items.png`
 5. `music_*.mp3`
 6. Текстом: слова Рамазана, кто проводит в парк, ваша финальная речь, **секретный код и приглашение (только в чат)**.
