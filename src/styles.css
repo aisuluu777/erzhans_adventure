@@ -1,0 +1,239 @@
+:root {
+  --ink: #2b2030;
+  --cream: #f7f1e3;
+  --gold: #ffd84a;
+  --red: #e0505a;
+  --navy: #1d1a45;
+  --navy-2: #2d2a6e;
+  --pixel: 'Press Start 2P', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120e22;
+  font-family: var(--pixel);
+  color: var(--cream);
+  -webkit-font-smoothing: none;
+}
+
+/* Игровое поле 16:9: вписывается в окно, UI масштабируется вместе с ним (единицы cqw) */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  container-type: size;
+  background: #3f9028;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+  /* канвас в 4× разрешении: при вписывании в окно браузер сглаживает, пиксельность мира сохраняется */
+  image-rendering: auto;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2.4cqw;
+  margin: 0 0.25cqw;
+  padding: 0.4cqw 0.6cqw 0.3cqw;
+  text-align: center;
+  font: inherit;
+  color: var(--ink);
+  background: var(--cream);
+  border: 0.2cqw solid var(--ink);
+  border-bottom-width: 0.45cqw;
+  border-radius: 0.3cqw;
+}
+
+/* ── Стартовый экран ── */
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at center, rgba(29, 26, 69, 0.55), rgba(18, 14, 34, 0.88));
+  transition: opacity 0.35s;
+}
+.start-screen.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.start-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqw;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 1.5cqw;
+  letter-spacing: 0.15cqw;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
+.title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  font-size: 7cqw;
+  line-height: 1;
+  font-weight: normal;
+  color: var(--gold);
+  text-shadow: 0.45cqw 0.45cqw 0 var(--red), 0.9cqw 0.9cqw 0 var(--ink);
+  animation: float 2.4s steps(6) infinite;
+}
+.title span:last-child {
+  color: var(--cream);
+}
+
+.pix-btn {
+  font: inherit;
+  font-size: 2.1cqw;
+  padding: 1.5cqw 3.2cqw;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0.35cqw solid var(--ink);
+  box-shadow: inset -0.4cqw -0.4cqw 0 #d9a82a, inset 0.4cqw 0.4cqw 0 #fff1a0, 0 0.7cqw 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.pix-btn:hover,
+.pix-btn:focus-visible {
+  outline: none;
+  transform: translateY(-0.3cqw);
+  background: #ffe574;
+}
+.pix-btn:active {
+  transform: translateY(0.5cqw);
+  box-shadow: inset -0.4cqw -0.4cqw 0 #d9a82a, inset 0.4cqw 0.4cqw 0 #fff1a0, 0 0.2cqw 0 var(--ink);
+}
+
+.controls {
+  list-style: none;
+  margin: 0;
+  padding: 1.4cqw 2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  font-size: 1.25cqw;
+  line-height: 1.5;
+  background: rgba(18, 14, 34, 0.55);
+  border: 0.25cqw solid rgba(247, 241, 227, 0.5);
+}
+
+/* ── Подсказка у NPC ── */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  padding: 1cqw 1.8cqw;
+  font-size: 1.45cqw;
+  white-space: nowrap;
+  background: rgba(29, 26, 69, 0.9);
+  border: 0.3cqw solid var(--cream);
+  box-shadow: 0 0.4cqw 0 var(--ink);
+  animation: pop 0.15s steps(3);
+}
+
+/* ── Окно диалога ── */
+.dialog {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 4%;
+  min-height: 25%;
+  padding: 2.6cqw 2.8cqw 2.2cqw;
+  background: linear-gradient(var(--navy-2), var(--navy));
+  border: 0.35cqw solid var(--cream);
+  border-radius: 0.5cqw;
+  box-shadow: 0 0 0 0.3cqw var(--ink), 0 0.9cqw 0 0.3cqw rgba(0, 0, 0, 0.4);
+  animation: pop 0.15s steps(3);
+}
+
+.dialog-name {
+  position: absolute;
+  left: 2cqw;
+  top: -1.9cqw;
+  padding: 0.7cqw 1.5cqw 0.6cqw;
+  font-size: 1.5cqw;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0.3cqw solid var(--ink);
+  box-shadow: 0 0.3cqw 0 var(--ink);
+}
+
+.dialog-text {
+  margin: 0;
+  min-height: 5.4cqw;
+  font-size: 1.7cqw;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+.dialog-text .rest {
+  color: transparent;
+}
+
+.dialog-arrow {
+  position: absolute;
+  right: 2.4cqw;
+  bottom: 1.6cqw;
+  width: 0;
+  height: 0;
+  border-left: 0.9cqw solid transparent;
+  border-right: 0.9cqw solid transparent;
+  border-top: 1.1cqw solid var(--gold);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(var(--tx, 0), 0.8cqw);
+  }
+}
+.hint {
+  --tx: -50%;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-0.6cqw);
+  }
+}

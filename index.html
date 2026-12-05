@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday RPG</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='7' width='10' height='7' fill='%23e0505a'/><rect x='7' y='7' width='2' height='7' fill='%23ffd84a'/><rect x='3' y='9' width='10' height='2' fill='%23ffd84a'/><rect x='5' y='4' width='3' height='3' fill='%23ffd84a'/><rect x='8' y='4' width='3' height='3' fill='%23ffd84a'/></svg>" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="game"></div>
+
+      <div id="ui">
+        <section id="start-screen" class="start-screen">
+          <div class="start-box">
+            <p class="eyebrow">Пиксельное приключение</p>
+            <h1 class="title"><span>Birthday</span><span>RPG</span></h1>
+            <button id="start-btn" class="pix-btn" type="button">Начать игру</button>
+            <ul class="controls">
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — ходить</li>
+              <li><kbd>E</kbd> — поговорить</li>
+            </ul>
+          </div>
+        </section>
+
+        <div id="hint" class="hint hidden">Нажмите <kbd>E</kbd>, чтобы поговорить</div>
+
+        <div id="dialog" class="dialog hidden" role="dialog" aria-live="polite">
+          <div id="dialog-name" class="dialog-name"></div>
+          <p class="dialog-text"><span id="dialog-typed"></span><span id="dialog-rest" class="rest"></span></p>
+          <i id="dialog-arrow" class="dialog-arrow hidden"></i>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
