@@ -15,8 +15,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art-source')
 OUT = os.path.join(ROOT, 'characters', 'cutout')
 
-# имя → (исходник, {имя полосы: (номер строки сетки, номера кадров или None = все)})
+# имя → (исходник, {имя полосы: (номер строки сетки, номера кадров или None = все)}[, стереть прямоугольники])
+# стереть — [(x0, y0, x1, y1), ...] в пикселях исходника: водяные знаки и т.п.
 SHEETS = {
+    'erzhan_hd': ('erzhan/erzhan_walk_up_src.webp', {'up': (0, [0, 1, 2, 3, 4])}, [(1015, 660, 1280, 714)]),  # 6-й кадр испорчен водяным знаком
     'erzhan2': ('erzhan/erzhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'elhan': ('elhan/elhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'ramazan': ('ramazan/ramazan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'right': (2, None)}),
@@ -26,6 +28,26 @@ SHEETS = {
     'elhan_idle': ('elhan/elhan_idle_src.webp', {'idle': (0, None)}),
     'levi': ('levi/levi_idle_src.webp', {'idle': (0, None)}),
 }
+
+
+_A = None
+
+
+def _split(b, n):
+    x0, y0, x1, y1 = b
+    dens = _A[y0:y1, x0:x1].sum(0)
+    w = (x1 - x0) / n
+    cuts = [x0]
+    for i in range(1, n):
+        c = int(x0 + i * w)
+        lo, hi = c - int(w * 0.25), c + int(w * 0.25)
+        cuts.append(lo + int(np.argmin(dens[lo - x0:hi - x0])))
+    cuts.append(x1)
+    out = []
+    for a_, b_ in zip(cuts, cuts[1:]):
+        ys = np.nonzero(_A[y0:y1, a_:b_].any(1))[0]
+        out.append((a_, y0 + ys[0], b_, y0 + ys[-1] + 1))
+    return out
 
 
 def tight(im):
@@ -42,10 +64,32 @@ def strip(frames, height):
     return s
 
 
+def split_wide(row):
+    """Слипшиеся кадры (бокс заметно шире остальных) делим по самому «тонкому» столбцу."""
+    widths = sorted(b[2] - b[0] for b in row)
+    med = widths[len(widths) // 2]
+    out = []
+    for b in row:
+        n = round((b[2] - b[0]) / med)
+        if n < 2:
+            out.append(b)
+            continue
+        out.extend(_split(b, n))
+    return out
+
+
 def main():
-    for name, (src, rows) in SHEETS.items():
+    for name, spec in SHEETS.items():
+        src, rows = spec[0], spec[1]
         k = key(Image.open(os.path.join(SRC, src)))
-        g = grid(k)
+        if len(spec) > 2:
+            a = np.asarray(k).copy()
+            for x0, y0, x1, y1 in spec[2]:
+                a[y0:y1, x0:x1, 3] = 0
+            k = Image.fromarray(a, 'RGBA')
+        global _A
+        _A = np.asarray(k)[..., 3] > 0
+        g = [split_wide(r) for r in grid(k)]
         strips = {}
         for rname, (ri, idx) in rows.items():
             boxes = g[ri] if idx is None else [g[ri][i] for i in idx]
