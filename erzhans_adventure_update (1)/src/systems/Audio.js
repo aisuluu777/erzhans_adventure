@@ -1,11 +1,11 @@
 // Звук: короткие эффекты синтезируются WebAudio (файлы не нужны), музыка локаций — mp3 из
-// public/assets/audio/music_<id>.mp3, если файл указан в MUSIC (пока музыки нет — тишина).
+// public/assets/audio/music_<id>.mp3, если файл указан в MUSIC (музыка — Higgsfield, ElevenLabs Music).
 // Во время диалога музыка приглушается.
 export const MUSIC = {
-  // home: 'audio/music_home.mp3',
-  // city: 'audio/music_city.mp3',
-  // park: 'audio/music_park.mp3',
-  // party: 'audio/music_party.mp3',
+  home: 'audio/music_home.mp3',
+  city: 'audio/music_city.mp3',
+  park: 'audio/music_park.mp3',
+  party: 'audio/music_party.mp3',
 };
 
 const MUTE_KEY = 'erzhans-adventure-muted';

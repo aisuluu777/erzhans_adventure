@@ -510,9 +510,9 @@ export default class LocationScene extends Phaser.Scene {
       let x;
       let y;
       for (let k = 0; k < 40; k++) {
-        x = Phaser.Math.Between(350, 3000);
+        x = Phaser.Math.Between(350, 2900);
         y = Phaser.Math.Between(this.walk.top + 30, this.walk.bottom - 10);
-        if (spots.every((s) => Math.abs(s.x - x) > 260) && Math.abs(x - 1500) > 120) break;
+        if (spots.every((s) => Math.abs(s.x - x) > 260) && Math.abs(x - 1360) > 140) break;
       }
       spots.push({ x, y });
       const p = new Pickup(this, id, x, y, 80);
@@ -559,7 +559,7 @@ export default class LocationScene extends Phaser.Scene {
     ids.forEach((id, i) => {
       const img = this.add.image(0, 0, `item_${ITEMS[id].icon}`).setOrigin(0.5, 1).setDepth(4800);
       img.setScale(230 / img.height);
-      this.balloons.push({ id, img, baseX: 2600 + i * 700 + Phaser.Math.Between(-120, 120), ph: Math.random() * Math.PI * 2, catchable: false });
+      this.balloons.push({ id, img, baseX: 2300 + i * 650 + Phaser.Math.Between(-100, 100), ph: Math.random() * Math.PI * 2, catchable: false });
     });
     if (ids.length) this.narrator.say('balloons_start');
   }

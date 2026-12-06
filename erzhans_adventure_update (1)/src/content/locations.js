@@ -1,8 +1,9 @@
 // Локации (вид сбоку). Координаты — в пикселях мира: высота 1080, ширина = ширина слоя ground,
 // приведённая к высоте 1080. x, y у персонажей и предметов — точка под ногами.
 //
-// Слои: public/assets/locations/<id>_{sky,mid,ground,front}.png. Сейчас это заглушки из
-// tools/placeholder_locations.py; нарисованные картинки кладутся под теми же именами.
+// Слои: public/assets/locations/<id>_<слой>.webp из списка layers (можно добавить mid/front — front рисуется поверх героя).
+// Нарисованные фоны (Higgsfield) собирает tools/import_locations.py в корне репозитория:
+// sky — небо и дальний план (уже мира → медленный параллакс), ground — панорама во всю ширину мира.
 // Если есть только мастер-картинка — укажите layers: ['master'] (файл <id>_master.png).
 // Параллакс слоя зависит от его ширины: узкий слой (небо) прокручивается медленнее.
 //
@@ -14,32 +15,30 @@
 //   heart — где показать сердечко.
 // items — предметы на земле; when — условие появления.
 
-export const LAYERS = ['sky', 'mid', 'ground', 'front'];
-
 export const LOCATIONS = {
   home: {
     name: 'Дом',
-    layers: LAYERS,
-    walk: { top: 780, bottom: 1030, minX: 520, maxX: 1900 },
+    layers: ['ground'],
+    walk: { top: 900, bottom: 1060, minX: 520, maxX: 1880 },
     entries: {
-      start: { x: 980, y: 900, facing: 'down' },
-      city: { x: 1760, y: 880, facing: 'left' },
+      start: { x: 980, y: 970, facing: 'down' },
+      city: { x: 1760, y: 960, facing: 'left' },
     },
     exits: [{ side: 'right', to: 'city', entry: 'home', requires: { flag: 'intro_done' } }],
     props: [
-      { id: 'laptop', x: 1600, y: 790, script: 'laptop', label: 'посмотреть' },
-      { id: 'cat', x: 660, y: 790, script: 'cat', label: 'погладить кота', heart: { x: 660, y: 430 } },
+      { id: 'laptop', x: 1720, y: 905, script: 'laptop', label: 'посмотреть' },
+      { id: 'cat', x: 760, y: 905, script: 'cat', label: 'погладить кота', heart: { x: 760, y: 560 } },
     ],
     onEnter: [{ script: 'intro', unless: { flag: 'intro_done' }, setFlag: 'intro_done', then: 'controls' }],
   },
 
   city: {
     name: 'Город за стеной',
-    layers: LAYERS,
-    walk: { top: 780, bottom: 1030, minX: 60, maxX: 4740 },
+    layers: ['sky', 'ground'],
+    walk: { top: 830, bottom: 1050, minX: 60, maxX: 4290 },
     entries: {
-      home: { x: 160, y: 900, facing: 'right' },
-      park: { x: 4640, y: 900, facing: 'left' },
+      home: { x: 160, y: 940, facing: 'right' },
+      park: { x: 4190, y: 940, facing: 'left' },
     },
     exits: [
       { side: 'left', to: 'home', entry: 'city' },
@@ -52,19 +51,19 @@ export const LOCATIONS = {
       },
     ],
     npcs: [
-      { id: 'levi', dialogue: 'levi', x: 1500, y: 810 },
-      { id: 'spiderman', dialogue: 'spiderman', x: 3400, y: 800 },
+      { id: 'levi', dialogue: 'levi', x: 1360, y: 865 },
+      { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 855 },
     ],
     onEnter: [{ comment: 'enter_city' }],
   },
 
   park: {
     name: 'Парк',
-    layers: LAYERS,
-    walk: { top: 800, bottom: 1010, minX: 60, maxX: 5700 },
+    layers: ['sky', 'ground'],
+    walk: { top: 855, bottom: 1020, minX: 60, maxX: 4290 },
     entries: {
-      city: { x: 160, y: 900, facing: 'right' },
-      party: { x: 5600, y: 900, facing: 'left' },
+      city: { x: 160, y: 935, facing: 'right' },
+      party: { x: 4190, y: 935, facing: 'left' },
     },
     exits: [
       { side: 'left', to: 'city', entry: 'park' },
@@ -83,37 +82,37 @@ export const LOCATIONS = {
       },
     ],
     npcs: [
-      { id: 'gulmyrza', dialogue: 'gulmyrza', x: 640, y: 815, facing: 'left' },
-      { id: 'elhan', dialogue: 'elhan', x: 1750, y: 830 },
-      { id: 'sanayat', dialogue: 'sanayat', x: 2450, y: 840, facing: 'right' },
-      { id: 'ramazan', dialogue: 'ramazan', x: 3750, y: 830, facing: 'left' },
-      { id: 'alibek', dialogue: 'alibek', x: 4450, y: 820, facing: 'down' },
+      { id: 'gulmyrza', dialogue: 'gulmyrza', x: 560, y: 870, facing: 'left' },
+      { id: 'elhan', dialogue: 'elhan', x: 1330, y: 880 },
+      { id: 'sanayat', dialogue: 'sanayat', x: 1860, y: 885, facing: 'right' },
+      { id: 'ramazan', dialogue: 'ramazan', x: 2840, y: 880, facing: 'left' },
+      { id: 'alibek', dialogue: 'alibek', x: 3420, y: 875, facing: 'down' },
     ],
-    props: [{ id: 'fridge', x: 5457, y: 810, script: 'fridge', label: 'открыть холодильник' }],
+    props: [{ id: 'fridge', x: 4180, y: 870, script: 'fridge', label: 'открыть холодильник' }],
     items: [
-      { id: 'note', x: 1180, y: 975, when: { quest: 'three_memories', state: 'active' } },
-      { id: 'hotdogs', x: 3260, y: 985, when: { quest: 'three_memories', state: 'active' } },
-      { id: 'black_card', x: 5000, y: 950, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'note', x: 900, y: 975, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'hotdogs', x: 2470, y: 990, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'black_card', x: 3800, y: 960, when: { quest: 'three_memories', state: 'active' } },
     ],
     onEnter: [{ comment: 'enter_park' }],
   },
 
   party: {
     name: 'Праздник',
-    layers: LAYERS,
-    walk: { top: 800, bottom: 1035, minX: 60, maxX: 2820 },
-    entries: { park: { x: 180, y: 940, facing: 'right' } },
+    layers: ['sky', 'ground'],
+    walk: { top: 850, bottom: 1050, minX: 60, maxX: 2490 },
+    entries: { park: { x: 180, y: 960, facing: 'right' } },
     exits: [{ side: 'left', to: 'park', entry: 'party' }],
-    // полукруг: края ближе к зрителю, середина — у стола
+    // полукруг у стола с тортом (стол — x≈1280): края ближе к зрителю, середина — у стола
     npcs: [
-      { id: 'levi', x: 760, y: 900 },
-      { id: 'spiderman', x: 980, y: 845 },
-      { id: 'alibek', x: 1200, y: 815, facing: 'down' },
-      { id: 'gulmyrza', x: 1680, y: 812, facing: 'down' },
-      { id: 'elhan', x: 1900, y: 830 },
-      { id: 'sanayat', x: 2120, y: 860, facing: 'down' },
-      { id: 'ramazan', x: 2330, y: 905, facing: 'down' },
-      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1440, y: 840, facing: 'down' },
+      { id: 'levi', x: 610, y: 950 },
+      { id: 'spiderman', x: 830, y: 905 },
+      { id: 'alibek', x: 1050, y: 875, facing: 'down' },
+      { id: 'gulmyrza', x: 1510, y: 875, facing: 'down' },
+      { id: 'elhan', x: 1730, y: 905 },
+      { id: 'sanayat', x: 1950, y: 945, facing: 'down' },
+      { id: 'ramazan', x: 2170, y: 990, facing: 'down' },
+      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1280, y: 870, facing: 'down' },
     ],
     onEnter: [{ comment: 'enter_party' }],
   },

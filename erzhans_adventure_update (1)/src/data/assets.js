@@ -17,7 +17,7 @@ export const IMAGES = [
   ['leaf_green', 'fx/leaf_green.png'],
   ['leaf_orange', 'fx/leaf_orange.png'],
   ...ITEM_ICONS.map((icon) => [`item_${icon}`, `items/${icon}.png`]),
-  ...Object.entries(LOCATIONS).flatMap(([id, loc]) => loc.layers.map((l) => [`loc_${id}_${l}`, `locations/${id}_${l}.png`])),
+  ...Object.entries(LOCATIONS).flatMap(([id, loc]) => loc.layers.map((l) => [`loc_${id}_${l}`, `locations/${id}_${l}.webp`])),
 ];
 
 // [ключ, файл, ширина кадра, высота кадра]

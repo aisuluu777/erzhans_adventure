@@ -98,6 +98,8 @@ strip, same style and lighting. Keep the existing part identical.
 
 ## 2. Слои локаций
 
+> **Уже сделано:** фоны всех четырёх локаций нарисованы (Higgsfield) и лежат в игре как `<id>_sky.webp` / `<id>_ground.webp`. Исходники — `art-source/locations/`, сборка — `python3 tools/import_locations.py` (в корне репозитория). Ниже — старая инструкция на случай, если захочется перерисовать вручную.
+
 Модель: **Flux Kontext**. Приложить мастер. Для каждой локации — 4 файла (`city_` → `park_`, `party_`).
 Минимум, если нет времени: только **…_front.png**.
 
