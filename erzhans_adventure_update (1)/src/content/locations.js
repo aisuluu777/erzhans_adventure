@@ -16,6 +16,7 @@
 // props — точки взаимодействия без спрайта (ноутбук, кот, холодильник): script из narrator.json,
 //   heart — где показать сердечко.
 // items — предметы на земле; when — условие появления.
+// decor — украшения без взаимодействия (type note — бумажка на стене с надписью text).
 
 export const LOCATIONS = {
   home: {
@@ -57,6 +58,8 @@ export const LOCATIONS = {
       { id: 'levi', dialogue: 'levi', x: 1360, y: 935 },
       { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 930, after: 'levi' },
     ],
+    // бумажка, приклеенная к стене рядом с Леви (взять нельзя — просто висит)
+    decor: [{ type: 'note', x: 1565, y: 705, text: '3', angle: -7 }],
     onEnter: [{ comment: 'enter_city' }],
   },
 
