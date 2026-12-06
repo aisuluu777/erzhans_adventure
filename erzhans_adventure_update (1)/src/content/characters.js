@@ -3,7 +3,7 @@
 // portrait — отдельный лист портрета из 3 кадров: обычный, говорит, моргает.
 export const SPEAKERS = {
   erzhan: { name: 'Эржан', sprite: 'erzhan' },
-  narrator: { name: 'Рассказчица', sprite: 'storyteller', portrait: 'narrator_portrait' },
+  narrator: { name: 'Айсулуу', sprite: 'storyteller', portrait: 'narrator_portrait' },
   alibek: { name: 'Алибек', sprite: 'alibek' },
   elhan: { name: 'Эльхан', sprite: 'elhan' },
   gulmyrza: { name: 'Гульмырза', sprite: 'gulmyrza' },

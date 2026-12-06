@@ -1,7 +1,7 @@
 {
   "npc": {
     "id": "narrator",
-    "name": "Рассказчица",
+    "name": "Айсулуу",
     "sprite": "storyteller"
   },
   "dialogues": {
