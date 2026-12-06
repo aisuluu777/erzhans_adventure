@@ -714,3 +714,96 @@ kbd {
 .touch .memory-text {
   font-size: 1.9cqw;
 }
+
+/* ───── желание перед тортом ───── */
+.wish-panel {
+  width: 50%;
+  gap: 1.2cqw;
+  padding: 2cqw 3cqw;
+}
+.wish-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4cqw;
+  width: 100%;
+}
+.cake-view {
+  position: relative;
+  width: 58%;
+  border: 0.3cqw solid var(--ink);
+  border-radius: 0.4cqw;
+  overflow: hidden;
+}
+.cake-img {
+  display: block;
+  width: 100%;
+}
+.cake-flames {
+  position: absolute;
+  inset: 0;
+}
+.cflame {
+  position: absolute;
+  aspect-ratio: 1 / 2;
+  transform: translate(-50%, -100%);
+}
+.cflame .fl {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 75%, #fff8df 0 22%, #ffd23f 40%, #ff9a1f 70%, rgba(255, 120, 20, 0) 72%);
+  filter: drop-shadow(0 0 0.6cqw rgba(255, 200, 90, 0.9));
+  animation: flicker 0.35s ease-in-out infinite alternate;
+}
+.cflame.out .fl {
+  animation: blowout 0.35s ease-in forwards;
+}
+/* дымок от погасшей свечи */
+.cflame.out::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(235, 230, 245, 0.75);
+  animation: smoke 1.4s ease-out forwards;
+}
+.wish-input {
+  resize: none;
+  letter-spacing: normal;
+  font-size: 1.5cqw;
+  line-height: 1.6;
+}
+.wish-done {
+  font-size: 2cqw;
+  color: var(--gold);
+  animation: pop 0.25s steps(3);
+}
+@keyframes flicker {
+  from {
+    transform: scale(0.9, 1.06) rotate(-3deg);
+  }
+  to {
+    transform: scale(1.06, 0.94) rotate(3deg);
+  }
+}
+@keyframes blowout {
+  to {
+    transform: scale(0.2, 0) skewX(-25deg);
+    opacity: 0;
+  }
+}
+@keyframes smoke {
+  from {
+    opacity: 0.8;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-30%, -260%) scale(2.2);
+  }
+}

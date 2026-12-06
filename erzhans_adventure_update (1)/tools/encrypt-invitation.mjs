@@ -4,8 +4,8 @@
 //
 // Скрипт спросит код и текст (текст — несколько строк, закончить пустой строкой).
 // Можно передать файлом: INVITE_CODE=... node tools/encrypt-invitation.mjs < invitation.txt
-// Сам код и открытый текст никуда не записываются. Код — не короче 6–8 символов
-// (короткий цифровой код подбирается перебором). Регистр и лишние пробелы в коде не важны.
+// Сам код и открытый текст никуда не записываются. Код — не короче 4 символов; короткий
+// подбирается перебором, поэтому в приглашении не должно быть ничего по-настоящему секретного. Регистр и лишние пробелы в коде не важны.
 import { webcrypto as crypto } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
@@ -35,7 +35,8 @@ async function ask() {
 }
 
 const { code, text } = await ask();
-if (normalizeCode(code).length < 6) throw new Error('Код слишком короткий: нужно не меньше 6 символов');
+if (normalizeCode(code).length < 4) throw new Error('Код слишком короткий: нужно не меньше 4 символов');
+if (normalizeCode(code).length < 8) console.warn('Внимание: короткий код можно подобрать перебором — не кладите в приглашение ничего секретного.');
 if (!text) throw new Error('Пустой текст приглашения');
 
 const salt = crypto.getRandomValues(new Uint8Array(16));

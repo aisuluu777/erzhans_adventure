@@ -11,6 +11,7 @@ import Dialogue from '../systems/Dialogue.js';
 import Narrator from '../systems/Narrator.js';
 import Input from '../systems/Input.js';
 import { decryptInvitation, hasInvitation } from '../systems/Invitation.js';
+import CAKE from '../data/cake.json';
 import Player from '../entities/Player.js';
 import Npc from '../entities/Npc.js';
 import Pickup from '../entities/Pickup.js';
@@ -72,6 +73,7 @@ export default class LocationScene extends Phaser.Scene {
     this.confetti.setDepth(9400);
     this.buildExitMarkers();
     this.ambient();
+    this.buildCandles();
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.worldW, VIEW_H);
@@ -91,6 +93,7 @@ export default class LocationScene extends Phaser.Scene {
     this.listen('minigame:balloons', () => this.startBalloons());
     this.listen('finale:cheer', () => this.cheer());
     this.listen('finale:code', () => this.openCode());
+    this.listen('finale:wish', () => this.openWish());
     this.listen('dialogue:ended', (s) => s.event?.startsWith('emote:') && this.emoteEvent(s.event));
     this.events.once('shutdown', () => this.listeners.forEach(([e, fn]) => bus.off(e, fn)));
 
@@ -623,18 +626,90 @@ export default class LocationScene extends Phaser.Scene {
     }
   }
 
-  openCode() {
-    // пока открыто поле ввода, Phaser не должен перехватывать клавиши (WASD, пробел, E)
+  // пока открыто поле ввода, Phaser не должен перехватывать клавиши (WASD, пробел, E);
+  // возвращает функцию, которая включает клавиатуру обратно
+  releaseKeyboard() {
     const kb = this.input.keyboard;
     kb.enabled = false;
     kb.disableGlobalCapture();
     kb.resetKeys();
+    return () => {
+      kb.enabled = true;
+      kb.enableGlobalCapture();
+    };
+  }
+
+  // ───── финал: свечи на торте ─────
+  buildCandles() {
+    this.candles = [];
+    if (this.id !== 'party' || state.flag('wish_made')) return;
+    if (!this.textures.exists('candle_flame')) {
+      const g = this.make.graphics({ x: 0, y: 0 }, false);
+      g.fillStyle(0xff9a1f).fillEllipse(8, 18, 14, 24);
+      g.fillStyle(0xffd23f).fillEllipse(8, 20, 9, 16);
+      g.fillStyle(0xfff6d8).fillEllipse(8, 23, 5, 8);
+      g.generateTexture('candle_flame', 16, 30);
+      g.clear().fillStyle(0xffc860).fillCircle(32, 32, 32);
+      g.generateTexture('candle_glow', 64, 64);
+      g.destroy();
+    }
+    for (const c of CAKE.world) {
+      // depth 10: поверх фона, но за людьми (у них depth = y ≥ 850)
+      const glow = this.add.image(c.x, c.y - c.h * 0.5, 'candle_glow').setDepth(10).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.3).setScale(c.h / 22);
+      const flame = this.add.image(c.x, c.y + 1, 'candle_flame').setOrigin(0.5, 1).setDepth(11).setScale(c.h / 26);
+      const sx = flame.scaleX;
+      this.tweens.add({ targets: flame, scaleX: sx * 0.8, scaleY: sx * 1.2, duration: Phaser.Math.Between(110, 220), yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.tweens.add({ targets: glow, alpha: 0.18, duration: Phaser.Math.Between(180, 320), yoyo: true, repeat: -1 });
+      this.candles.push({ flame, glow, x: c.x, y: c.y });
+    }
+  }
+
+  // звук выдоха уже прозвучал в окне желания
+  blowCandles() {
+    this.candles.forEach((c, i) => {
+      this.time.delayedCall(i * 70, () => {
+        this.tweens.killTweensOf([c.flame, c.glow]);
+        this.tweens.add({ targets: [c.flame, c.glow], alpha: 0, scaleY: 0, duration: 220, onComplete: () => [c.flame, c.glow].forEach((o) => o.destroy()) });
+        for (let k = 0; k < 3; k++) {
+          const puff = this.add.circle(c.x, c.y - 4, 3, 0xe8e4f0, 0.7).setDepth(12);
+          this.tweens.add({
+            targets: puff,
+            x: c.x + Phaser.Math.Between(-10, 10),
+            y: c.y - Phaser.Math.Between(40, 70),
+            scale: 3,
+            alpha: 0,
+            delay: k * 150,
+            duration: 1300,
+            ease: 'Sine.easeOut',
+            onComplete: () => puff.destroy(),
+          });
+        }
+      });
+    });
+    this.candles = [];
+  }
+
+  openWish() {
+    if (state.flag('wish_made')) return;
+    const restoreKeys = this.releaseKeyboard();
+    this.overlay.openWish({
+      flames: CAKE.closeup,
+      blow: () => this.audio.blow(),
+      onDone: () => {
+        restoreKeys();
+        state.setFlag('wish_made');
+        this.blowCandles();
+        this.time.delayedCall(700, () => this.cheer());
+        this.time.delayedCall(1900, () => this.playScripts([DIALOGUES.party.scripts.after_wish]));
+      },
+    });
+  }
+
+  openCode() {
+    const restoreKeys = this.releaseKeyboard();
     this.overlay.openCode({
       configured: hasInvitation(),
-      onClose: () => {
-        kb.enabled = true;
-        kb.enableGlobalCapture();
-      },
+      onClose: restoreKeys,
       submit: async (code) => {
         const text = await decryptInvitation(code);
         if (text == null) {

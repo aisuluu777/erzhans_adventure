@@ -106,16 +106,17 @@ export const LOCATIONS = {
     walk: { top: 850, bottom: 1050, minX: 60, maxX: 2490 },
     entries: { park: { x: 180, y: 960, facing: 'right' } },
     exits: [{ side: 'left', to: 'park', entry: 'party' }],
-    // полукруг у стола с тортом (стол — x≈1280): края ближе к зрителю, середина — у стола
+    // полукруг вокруг стола с тортом (торт — x≈1275, перед ним никто не стоит, чтобы были видны свечи):
+    // края ближе к зрителю, середина — у стола; Рассказчица — справа от торта
     npcs: [
-      { id: 'levi', x: 610, y: 950 },
-      { id: 'spiderman', x: 830, y: 905 },
-      { id: 'alibek', x: 1050, y: 875, facing: 'down' },
-      { id: 'gulmyrza', x: 1510, y: 875, facing: 'down' },
-      { id: 'elhan', x: 1730, y: 905 },
-      { id: 'sanayat', x: 1950, y: 945, facing: 'down' },
-      { id: 'ramazan', x: 2170, y: 990, facing: 'down' },
-      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1280, y: 870, facing: 'down' },
+      { id: 'levi', x: 560, y: 960 },
+      { id: 'spiderman', x: 780, y: 915 },
+      { id: 'alibek', x: 1010, y: 880, facing: 'down' },
+      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1480, y: 875, facing: 'down' },
+      { id: 'gulmyrza', x: 1690, y: 885, facing: 'down' },
+      { id: 'elhan', x: 1900, y: 910 },
+      { id: 'sanayat', x: 2110, y: 945, facing: 'down' },
+      { id: 'ramazan', x: 2320, y: 990, facing: 'down' },
     ],
     onEnter: [{ comment: 'enter_party' }],
   },

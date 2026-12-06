@@ -56,11 +56,30 @@
           </div>
         </div>
 
+        <!-- желание перед тортом -->
+        <div id="wish" class="modal-back hidden">
+          <form id="wish-form" class="panel wish-panel" autocomplete="off">
+            <h2 class="panel-title">Загадай желание</h2>
+            <div class="cake-view">
+              <img class="cake-img" src="assets/ui/cake_closeup.webp" alt="Торт со свечами" />
+              <div id="cake-flames" class="cake-flames"></div>
+            </div>
+            <div id="wish-ask" class="wish-ask">
+              <p class="code-note">Напиши желание и отправь — свечи погаснут. Его будешь знать только ты 🤫</p>
+              <textarea id="wish-input" class="code-input wish-input" maxlength="300" rows="2" spellcheck="false" aria-label="Желание"></textarea>
+              <div class="panel-row">
+                <button id="wish-submit" class="pix-btn" type="submit">Отправить 🌬️</button>
+              </div>
+            </div>
+            <p id="wish-done" class="wish-done hidden">Желание загадано ✨</p>
+          </form>
+        </div>
+
         <!-- секретный код и приглашение -->
         <div id="code" class="modal-back hidden">
           <form id="code-form" class="panel code-panel" autocomplete="off">
             <h2 class="panel-title">Секретный код</h2>
-            <p id="code-note" class="code-note">Введи код, чтобы открыть подарок.</p>
+            <p id="code-note" class="code-note">Впиши пароль, который ты собирал две недели.</p>
             <input id="code-input" class="code-input" type="text" maxlength="64" spellcheck="false" autocapitalize="off" aria-label="Секретный код" />
             <p id="code-error" class="code-error hidden">Неверный код. Попробуй ещё раз.</p>
             <div class="panel-row">

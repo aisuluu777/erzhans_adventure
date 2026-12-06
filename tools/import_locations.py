@@ -7,11 +7,13 @@
   <id>_ground_src.*   панорама во всю ширину мира; небо залито #FF00FF и вырезается
   home_src.*          комната целиком (один непрозрачный слой ground)
 Все слои приводятся к высоте 1080 (высота мира в игре).
+Для праздника ещё делается крупный план торта и координаты свечей (tools/cake.py).
 """
 import glob, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from cut_magenta import key
+from cake import erase_flames, build_closeup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art-source', 'locations')
@@ -46,7 +48,14 @@ def main():
         ground = None
         p = find(f'{loc}_ground_src')
         if p:
-            ground = to_height(key(Image.open(p)))
+            raw = Image.open(p)
+            if loc == 'party':
+                # огоньки свечей на торте — «живые» в игре, с фона их убираем
+                full = key(erase_flames(raw))
+                build_closeup(full, Image.open(find('party_sky_src')).convert('RGB'))
+            else:
+                full = key(raw)
+            ground = to_height(full)
             save(ground, f'{loc}_ground.webp')
         p = find(f'{loc}_sky_src')
         if p:

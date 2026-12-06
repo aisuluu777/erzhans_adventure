@@ -8,7 +8,7 @@ export default class Overlay {
     this.audio = audio;
     this.started = false;
     this.paused = false;
-    this.modal = null; // 'memory' | 'code' | 'invitation' — игра ждёт
+    this.modal = null; // 'memory' | 'wish' | 'code' | 'invitation' — игра ждёт
     this.portraits = {};
     this.stick = { x: 0, y: 0 };
     this.touch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -20,6 +20,7 @@ export default class Overlay {
     this.initStart();
     this.initPause();
     this.initTouch();
+    this.initWish();
     this.initCode();
     this.initPortraitAnim();
 
@@ -288,6 +289,75 @@ export default class Overlay {
     else document.activeElement?.blur();
   }
 
+  // ───── желание перед тортом ─────
+  // Текст желания никуда не отправляется и не сохраняется — его знает только тот, кто загадал.
+  initWish() {
+    $('wish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $('wish-input');
+      if (!this.wishOpts || this.wishOpts.blown) return;
+      if (!input.value.trim()) {
+        const panel = $('wish-form');
+        panel.classList.remove('shake');
+        void panel.offsetWidth;
+        panel.classList.add('shake');
+        input.focus({ preventScroll: true });
+        return;
+      }
+      this.wishOpts.blown = true;
+      input.value = '';
+      input.blur();
+      $('wish-ask').classList.add('hidden');
+      this.wishOpts.blow?.();
+      const flames = [...$('cake-flames').children];
+      flames.forEach((f, i) => setTimeout(() => f.classList.add('out'), i * 70));
+      setTimeout(() => $('wish-done').classList.remove('hidden'), flames.length * 70 + 300);
+      setTimeout(() => this.closeWish(), flames.length * 70 + 2300);
+    });
+    // Enter — отправить, Shift+Enter — новая строка
+    $('wish-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        $('wish-form').requestSubmit();
+      }
+    });
+  }
+
+  openWish(opts) {
+    this.wishOpts = { ...opts, blown: false };
+    this.modal = 'wish';
+    this.showHint(null);
+    const box = $('cake-flames');
+    box.replaceChildren(
+      ...opts.flames.map((f) => {
+        const el = document.createElement('span');
+        el.className = 'cflame';
+        el.style.left = `${f.left}%`;
+        el.style.top = `${f.top}%`;
+        el.style.height = `${f.h}%`;
+        const fl = document.createElement('i');
+        fl.className = 'fl';
+        fl.style.animationDelay = `${-Math.random()}s`;
+        el.append(fl);
+        return el;
+      }),
+    );
+    $('wish-ask').classList.remove('hidden');
+    $('wish-done').classList.add('hidden');
+    $('wish-input').value = '';
+    $('wish').classList.remove('hidden');
+    setTimeout(() => $('wish-input').focus({ preventScroll: true }), 50);
+  }
+
+  closeWish() {
+    $('wish').classList.add('hidden');
+    this.modal = null;
+    document.activeElement?.blur();
+    const cb = this.wishOpts?.onDone;
+    this.wishOpts = null;
+    cb?.();
+  }
+
   // ───── секретный код ─────
   initCode() {
     $('code-form').addEventListener('submit', async (e) => {
@@ -324,7 +394,7 @@ export default class Overlay {
     this.showHint(null);
     $('code-error').classList.add('hidden');
     $('code-note').textContent = opts.configured
-      ? 'Введи код, чтобы открыть подарок.'
+      ? 'Впиши пароль, который ты собирал две недели.'
       : 'Приглашение ещё не зашифровано (нет src/content/invitation.enc.json — см. README).';
     $('code-input').value = '';
     $('code').classList.remove('hidden');

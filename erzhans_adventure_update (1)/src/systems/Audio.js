@@ -82,6 +82,30 @@ export default class Audio {
     this.tone(147, 0.13, 0.22, 'square', 0.15);
   }
 
+  // «задуть свечи»: шипящий выдох (шум через полосовой фильтр)
+  blow() {
+    if (!this.ctx || this.muted) return;
+    const t = this.ctx.currentTime;
+    const dur = 0.9;
+    const buf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * dur), this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.Q.value = 0.7;
+    f.frequency.setValueAtTime(1100, t);
+    f.frequency.exponentialRampToValueAtTime(380, t + dur);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.6, t + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f).connect(g).connect(this.master);
+    src.start(t);
+    src.stop(t + dur);
+  }
+
   fanfare() {
     const notes = [523, 523, 523, 698, 880, 784, 698, 1046];
     notes.forEach((f, i) => this.tone(f, i * 0.13, 0.22, 'triangle', 0.25));
