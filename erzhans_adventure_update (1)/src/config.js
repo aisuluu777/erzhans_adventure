@@ -4,6 +4,7 @@ export const VIEW_H = 1080;
 
 export const HERO_SPRITE = 'erzhan'; // лист главного героя (public/assets/characters)
 export const CHAR_HEIGHT = 400; // рост персонажа у переднего края проходимой полосы, px
+export const NPC_SCALE = 0.9; // все остальные ниже героя — именинник самый высокий (свой scale у NPC — в locations.js)
 export const DEPTH_SCALE = 0.84; // у дальнего края полосы персонажи меньше (перспектива)
 
 export const PLAYER_SPEED = 430; // px/с по горизонтали

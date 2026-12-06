@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { NPC_SCALE } from '../config.js';
 import { CHAR_META } from '../data/characters.js';
 import { setupCharacter, applyDepth, faceFrom, figureHeight } from './characterSprite.js';
 
@@ -13,7 +14,8 @@ export default class Npc extends Phaser.GameObjects.Sprite {
     this.def = def;
     this.key = key;
     this.walk = walk;
-    this.baseScale = setupCharacter(this, key) * (def.scale || 1); // scale в locations.js — ниже/выше остальных
+    // рост относительно героя: scale из locations.js, иначе NPC_SCALE — именинник выше всех
+    this.baseScale = setupCharacter(this, key) * (def.scale ?? NPC_SCALE);
     this.type = CHAR_META[key].type;
     this.idleType = this.type === 'idle' || this.type === 'npc';
     this.talking = false;
