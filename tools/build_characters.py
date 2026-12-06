@@ -16,10 +16,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUT = os.path.join(ROOT, 'characters', 'cutout')
 OUT = os.path.join(ROOT, 'public', 'assets', 'characters')
 FIG_PX = 384          # высота фигуры в готовом листе, px (сцены вида сбоку — персонажи крупные)
+FIG_HI = 576          # высота фигуры для крупных исходников (idle-персонажи): не мельчим детали
 FEET_PAD = 2          # прозрачный запас под ногами, px
 # персонажи, которые только стоят: полоса кадров idle (файл, число кадров, высота картинки / высота фигуры)
 # третье число > 1, если над головой что-то есть (у Человека-паука — шарики)
 IDLE_CHARACTERS = {
+    'erzhan_idle': ('erzhan_idle/idle.png', 3, 1.0),   # крупный Эржан стоя; ходьба — пока старый лист erzhan
     'elhan': ('elhan_idle/idle.png', 5, 1.0),
     'levi': ('levi/idle.png', 4, 1.0),
     'spiderman': ('spiderman/spiderman_idle.png', 3, 703 / 590),
@@ -83,7 +85,8 @@ def resize(f, scale):
 def build_idle(key, path, n, extra=1.0):
     frames = split(path, n)
     figs = [bbox(f)[3] - bbox(f)[1] for f in frames]
-    scale = FIG_PX * extra / float(np.median(figs))
+    fig = min(FIG_HI, int(np.median(figs) / extra))
+    scale = fig * extra / float(np.median(figs))
     frames = [resize(f.crop(bbox(f)), scale) for f in frames]
     cw = max(f.width for f in frames)
     ch = max(f.height for f in frames) + FEET_PAD
@@ -92,7 +95,7 @@ def build_idle(key, path, n, extra=1.0):
         sheet.alpha_composite(f, (i * cw + (cw - f.width) // 2, ch - FEET_PAD - f.height))
     os.makedirs(OUT, exist_ok=True)
     sheet.save(os.path.join(OUT, f'{key}.png'), optimize=True)
-    return dict(type='idle', frames=n, frameWidth=cw, frameHeight=ch, figure=FIG_PX, feetPad=FEET_PAD)
+    return dict(type='idle', frames=n, frameWidth=cw, frameHeight=ch, figure=fig, feetPad=FEET_PAD)
 
 
 def bbox(im):

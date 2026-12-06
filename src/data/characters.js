@@ -44,28 +44,36 @@ export const CHAR_META = {
     "figure": 384,
     "feetPad": 2
   },
+  "erzhan_idle": {
+    "type": "idle",
+    "frames": 3,
+    "frameWidth": 190,
+    "frameHeight": 579,
+    "figure": 576,
+    "feetPad": 2
+  },
   "elhan": {
     "type": "idle",
     "frames": 5,
-    "frameWidth": 127,
-    "frameHeight": 387,
-    "figure": 384,
+    "frameWidth": 190,
+    "frameHeight": 580,
+    "figure": 576,
     "feetPad": 2
   },
   "levi": {
     "type": "idle",
     "frames": 4,
-    "frameWidth": 133,
-    "frameHeight": 386,
-    "figure": 384,
+    "frameWidth": 200,
+    "frameHeight": 578,
+    "figure": 576,
     "feetPad": 2
   },
   "spiderman": {
     "type": "idle",
     "frames": 3,
-    "frameWidth": 181,
-    "frameHeight": 463,
-    "figure": 384,
+    "frameWidth": 272,
+    "frameHeight": 694,
+    "figure": 576,
     "feetPad": 2
   }
 };

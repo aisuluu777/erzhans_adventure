@@ -21,6 +21,8 @@ SHEETS = {
     'elhan': ('elhan/elhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'ramazan': ('ramazan/ramazan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'right': (2, None)}),
     'alibek': ('alibek/alibek_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
+    # кадр 3 (моргание) — с другим положением хвоста, кадр 5 — под водяным знаком: не берём
+    'erzhan_idle': ('erzhan/erzhan_idle_src.webp', {'idle': (0, [0, 1, 3])}),
     'elhan_idle': ('elhan/elhan_idle_src.webp', {'idle': (0, None)}),
     'levi': ('levi/levi_idle_src.webp', {'idle': (0, None)}),
 }

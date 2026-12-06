@@ -1,0 +1,11 @@
+{
+ "source": "erzhan/erzhan_idle_src.webp",
+ "rows": [
+  {
+   "file": "idle.png",
+   "frames": 3,
+   "frameWidth": 242,
+   "frameHeight": 736
+  }
+ ]
+}
