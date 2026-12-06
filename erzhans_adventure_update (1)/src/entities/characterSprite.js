@@ -8,15 +8,25 @@ export function depthScale(y, walk) {
 }
 
 // Точка опоры — под ногами; возвращает базовый масштаб (без перспективы).
+// Под ногами — мягкая тень: без неё персонаж на нарисованном фоне кажется висящим в воздухе.
 export function setupCharacter(sprite, key) {
   const m = CHAR_META[key];
   sprite.setOrigin(0.5, 1 - m.feetPad / m.frameHeight);
+  sprite.shadow = sprite.scene.add.ellipse(sprite.x, sprite.y, SHADOW_W, SHADOW_H, 0x1a1020, 0.32);
+  sprite.once('destroy', () => sprite.shadow.destroy());
   return CHAR_HEIGHT / m.figure;
 }
 
+const SHADOW_W = 150;
+const SHADOW_H = 30;
+
+// groundY — где земля под персонажем (при подпрыгивании тень остаётся на месте)
 export function applyDepth(sprite, walk) {
-  sprite.setScale(sprite.baseScale * depthScale(sprite.y, walk));
+  const k = depthScale(sprite.y, walk);
+  sprite.setScale(sprite.baseScale * k);
   sprite.setDepth(sprite.y);
+  const gy = sprite.groundY ?? sprite.y;
+  sprite.shadow.setPosition(sprite.x, gy - 4).setScale(k).setDepth(gy - 1).setVisible(sprite.visible);
 }
 
 // видимая высота фигуры (без шариков над головой и т.п.)

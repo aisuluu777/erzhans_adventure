@@ -19,6 +19,7 @@ export default class Npc extends Phaser.GameObjects.Sprite {
     this.talking = false;
     this.facing = def.facing || 'down';
     this.baseY = def.y;
+    this.groundY = def.y;
     this.breath = Math.random() * Math.PI * 2;
     applyDepth(this, walk);
     this.idle();

@@ -35,10 +35,11 @@ export const LOCATIONS = {
   city: {
     name: 'Город за стеной',
     layers: ['sky', 'ground'],
-    walk: { top: 830, bottom: 1050, minX: 60, maxX: 4290 },
+    // ходят по мостовой: от бордюра (y≈915) до нижнего края
+    walk: { top: 915, bottom: 1060, minX: 60, maxX: 4290 },
     entries: {
-      home: { x: 160, y: 940, facing: 'right' },
-      park: { x: 4190, y: 940, facing: 'left' },
+      home: { x: 160, y: 990, facing: 'right' },
+      park: { x: 4190, y: 990, facing: 'left' },
     },
     exits: [
       { side: 'left', to: 'home', entry: 'city' },
@@ -51,8 +52,8 @@ export const LOCATIONS = {
       },
     ],
     npcs: [
-      { id: 'levi', dialogue: 'levi', x: 1360, y: 865 },
-      { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 855 },
+      { id: 'levi', dialogue: 'levi', x: 1360, y: 935 },
+      { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 930 },
     ],
     onEnter: [{ comment: 'enter_city' }],
   },
@@ -60,7 +61,7 @@ export const LOCATIONS = {
   park: {
     name: 'Парк',
     layers: ['sky', 'ground'],
-    walk: { top: 855, bottom: 1020, minX: 60, maxX: 4290 },
+    walk: { top: 875, bottom: 1025, minX: 60, maxX: 4290 },
     entries: {
       city: { x: 160, y: 935, facing: 'right' },
       party: { x: 4190, y: 935, facing: 'left' },
@@ -82,13 +83,13 @@ export const LOCATIONS = {
       },
     ],
     npcs: [
-      { id: 'gulmyrza', dialogue: 'gulmyrza', x: 560, y: 870, facing: 'left' },
-      { id: 'elhan', dialogue: 'elhan', x: 1330, y: 880 },
+      { id: 'gulmyrza', dialogue: 'gulmyrza', x: 560, y: 885, facing: 'left' },
+      { id: 'elhan', dialogue: 'elhan', x: 1330, y: 890 },
       { id: 'sanayat', dialogue: 'sanayat', x: 1860, y: 885, facing: 'right' },
-      { id: 'ramazan', dialogue: 'ramazan', x: 2840, y: 880, facing: 'left' },
-      { id: 'alibek', dialogue: 'alibek', x: 3420, y: 875, facing: 'down' },
+      { id: 'ramazan', dialogue: 'ramazan', x: 2840, y: 890, facing: 'left' },
+      { id: 'alibek', dialogue: 'alibek', x: 3420, y: 885, facing: 'down' },
     ],
-    props: [{ id: 'fridge', x: 4180, y: 870, script: 'fridge', label: 'открыть холодильник' }],
+    props: [{ id: 'fridge', x: 4180, y: 885, script: 'fridge', label: 'открыть холодильник' }],
     items: [
       { id: 'note', x: 900, y: 975, when: { quest: 'three_memories', state: 'active' } },
       { id: 'hotdogs', x: 2470, y: 990, when: { quest: 'three_memories', state: 'active' } },
