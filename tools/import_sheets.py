@@ -7,7 +7,7 @@
 """
 import json, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 from cut_magenta import key, grid
 
@@ -18,7 +18,6 @@ OUT = os.path.join(ROOT, 'characters', 'cutout')
 # имя → (исходник, {имя полосы: (номер строки сетки, номера кадров или None = все)}[, стереть прямоугольники])
 # стереть — [(x0, y0, x1, y1), ...] в пикселях исходника: водяные знаки и т.п.
 SHEETS = {
-    'erzhan_hd': ('erzhan/erzhan_walk_up_src.webp', {'up': (0, [0, 1, 2, 3, 4])}, [(1015, 660, 1280, 714)]),  # 6-й кадр испорчен водяным знаком
     'erzhan2': ('erzhan/erzhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'elhan': ('elhan/elhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'ramazan': ('ramazan/ramazan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'right': (2, None)}),
@@ -27,6 +26,20 @@ SHEETS = {
     'erzhan_idle': ('erzhan/erzhan_idle_src.webp', {'idle': (0, [0, 1, 3])}),
     'elhan_idle': ('elhan/elhan_idle_src.webp', {'idle': (0, None)}),
     'levi': ('levi/levi_idle_src.webp', {'idle': (0, None)}),
+    # высокое разрешение (Higgsfield, Nano Banana Pro): ходьба Эржана, idle и развороты друзей
+    'erzhan_hd_down': ('erzhan/erzhan_walk_down_src.webp', {'down': (0, None)}),
+    'erzhan_hd_up': ('erzhan/erzhan_walk_up6_src.webp', {'up': (0, None)}),
+    'erzhan_hd_side': ('erzhan/erzhan_walk_side_src.webp', {'right': (0, None)}),   # идёт ВПРАВО
+    'alibek_hd': ('alibek/alibek_idle_src.webp', {'idle': (0, None)}),
+    'alibek_turn': ('alibek/alibek_turn_src.webp', {'turn': (0, None)}),
+    'ramazan_hd': ('ramazan/ramazan_idle_hd_src.webp', {'idle': (0, None)}),
+    'ramazan_turn': ('ramazan/ramazan_turn_src.webp', {'turn': (0, None)}),
+    'sanayat_hd': ('sanayat/sanayat_idle_src.webp', {'idle': (0, None)}),
+    'sanayat_turn': ('sanayat/sanayat_turn_src.webp', {'turn': (0, None)}),
+    'gulmyrza_hd': ('gulmyrza/gulmyrza_idle_src.webp', {'idle': (0, None)}),
+    'gulmyrza_turn': ('gulmyrza/gulmyrza_turn_src.webp', {'turn': (0, None)}),
+    'narrator_hd': ('narrator/narrator_idle_src.webp', {'idle': (0, None)}),
+    'narrator_turn': ('narrator/narrator_turn_src.webp', {'turn': (0, None)}),
 }
 
 
@@ -50,7 +63,28 @@ def _split(b, n):
     return out
 
 
+def despeck(im):
+    """Убирает отдельные «пылинки» вокруг фигуры: оставляем только то, что связано с самой фигурой
+    (с допуском в несколько пикселей — чтобы не потерять пряди и пальцы)."""
+    m = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).filter(ImageFilter.MaxFilter(7))
+    a = np.asarray(m)
+    ys, xs = np.nonzero(a)
+    if not len(ys):
+        return im
+    # затравка — самый плотный столбец в середине фигуры
+    cy = int(np.median(ys))
+    row = np.nonzero(a[cy])[0]
+    seed = (int(row[len(row) // 2]), cy)
+    m = m.copy()
+    ImageDraw.floodfill(m, seed, 128)
+    keep = np.asarray(m) == 128
+    arr = np.asarray(im).copy()
+    arr[~keep, 3] = 0
+    return Image.fromarray(arr, 'RGBA')
+
+
 def tight(im):
+    im = despeck(im)
     return im.crop(im.getchannel('A').getbbox())
 
 

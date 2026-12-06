@@ -1,0 +1,11 @@
+{
+ "source": "sanayat/sanayat_turn_src.webp",
+ "rows": [
+  {
+   "file": "turn.png",
+   "frames": 6,
+   "frameWidth": 490,
+   "frameHeight": 1285
+  }
+ ]
+}

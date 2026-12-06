@@ -1,0 +1,11 @@
+{
+ "source": "ramazan/ramazan_idle_hd_src.webp",
+ "rows": [
+  {
+   "file": "idle.png",
+   "frames": 5,
+   "frameWidth": 453,
+   "frameHeight": 1427
+  }
+ ]
+}

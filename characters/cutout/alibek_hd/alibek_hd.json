@@ -1,0 +1,11 @@
+{
+ "source": "alibek/alibek_idle_src.webp",
+ "rows": [
+  {
+   "file": "idle.png",
+   "frames": 5,
+   "frameWidth": 442,
+   "frameHeight": 1310
+  }
+ ]
+}

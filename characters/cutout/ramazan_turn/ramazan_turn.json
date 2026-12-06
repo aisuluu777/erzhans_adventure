@@ -1,0 +1,11 @@
+{
+ "source": "ramazan/ramazan_turn_src.webp",
+ "rows": [
+  {
+   "file": "turn.png",
+   "frames": 4,
+   "frameWidth": 404,
+   "frameHeight": 1223
+  }
+ ]
+}

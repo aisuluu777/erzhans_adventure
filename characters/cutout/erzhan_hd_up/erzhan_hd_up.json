@@ -1,0 +1,11 @@
+{
+ "source": "erzhan/erzhan_walk_up6_src.webp",
+ "rows": [
+  {
+   "file": "up.png",
+   "frames": 6,
+   "frameWidth": 427,
+   "frameHeight": 1228
+  }
+ ]
+}

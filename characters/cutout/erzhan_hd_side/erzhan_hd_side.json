@@ -1,0 +1,11 @@
+{
+ "source": "erzhan/erzhan_walk_side_src.webp",
+ "rows": [
+  {
+   "file": "right.png",
+   "frames": 6,
+   "frameWidth": 542,
+   "frameHeight": 1207
+  }
+ ]
+}
