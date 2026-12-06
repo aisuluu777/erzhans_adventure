@@ -61,10 +61,10 @@ export const LOCATIONS = {
   park: {
     name: 'Парк',
     layers: ['sky', 'ground'],
-    walk: { top: 875, bottom: 1025, minX: 60, maxX: 4290 },
+    walk: { top: 875, bottom: 1025, minX: 60, maxX: 7480 },
     entries: {
       city: { x: 160, y: 935, facing: 'right' },
-      party: { x: 4190, y: 935, facing: 'left' },
+      party: { x: 7380, y: 935, facing: 'left' },
     },
     exits: [
       { side: 'left', to: 'city', entry: 'park' },
@@ -82,18 +82,20 @@ export const LOCATIONS = {
         locked: 'locked_park',
       },
     ],
+    // у каждого своё место: скамейка под большим деревом, фонтан, скамейки у клумб,
+    // дерево с качелями, беседка у пруда; холодильник — в киоске
     npcs: [
       { id: 'gulmyrza', dialogue: 'gulmyrza', x: 560, y: 885, facing: 'left' },
-      { id: 'elhan', dialogue: 'elhan', x: 1330, y: 890 },
-      { id: 'sanayat', dialogue: 'sanayat', x: 1860, y: 885, facing: 'right' },
-      { id: 'ramazan', dialogue: 'ramazan', x: 2840, y: 890, facing: 'left' },
-      { id: 'alibek', dialogue: 'alibek', x: 3420, y: 885, facing: 'down' },
+      { id: 'elhan', dialogue: 'elhan', x: 1600, y: 890 },
+      { id: 'sanayat', dialogue: 'sanayat', x: 2900, y: 885, facing: 'right' },
+      { id: 'alibek', dialogue: 'alibek', x: 5500, y: 885, facing: 'down' },
+      { id: 'ramazan', dialogue: 'ramazan', x: 6650, y: 890, facing: 'left' },
     ],
-    props: [{ id: 'fridge', x: 4180, y: 885, script: 'fridge', label: 'открыть холодильник' }],
+    props: [{ id: 'fridge', x: 4300, y: 885, script: 'fridge', label: 'открыть холодильник' }],
     items: [
-      { id: 'note', x: 900, y: 975, when: { quest: 'three_memories', state: 'active' } },
-      { id: 'hotdogs', x: 2470, y: 990, when: { quest: 'three_memories', state: 'active' } },
-      { id: 'black_card', x: 3800, y: 960, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'note', x: 2150, y: 975, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'hotdogs', x: 3600, y: 990, when: { quest: 'three_memories', state: 'active' } },
+      { id: 'black_card', x: 6100, y: 960, when: { quest: 'three_memories', state: 'active' } },
     ],
     onEnter: [{ comment: 'enter_park' }],
   },
