@@ -10,7 +10,7 @@
 // walk — полоса, по которой можно ходить: top/bottom (y ног), minX/maxX.
 // entries — где появляется герой, если пришёл из локации <ключ>.
 // exits — край карты (side) → локация to; requires — условие (см. systems/conditions.js).
-// npcs — кто стоит; dialogue — файл в content/dialogues.
+// npcs — кто стоит; dialogue — файл в content/dialogues; scale — рост относительно остальных (1 — как у героя).
 // props — точки взаимодействия без спрайта (ноутбук, кот, холодильник): script из narrator.json,
 //   heart — где показать сердечко.
 // items — предметы на земле; when — условие появления.
@@ -112,7 +112,7 @@ export const LOCATIONS = {
       { id: 'levi', x: 560, y: 960 },
       { id: 'spiderman', x: 780, y: 915 },
       { id: 'alibek', x: 1010, y: 880, facing: 'down' },
-      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1480, y: 875, facing: 'down' },
+      { id: 'narrator', sprite: 'storyteller', dialogue: 'party', x: 1480, y: 875, facing: 'down', scale: 0.85 },
       { id: 'gulmyrza', x: 1690, y: 885, facing: 'down' },
       { id: 'elhan', x: 1900, y: 910 },
       { id: 'sanayat', x: 2110, y: 945, facing: 'down' },

@@ -13,7 +13,7 @@ export default class Npc extends Phaser.GameObjects.Sprite {
     this.def = def;
     this.key = key;
     this.walk = walk;
-    this.baseScale = setupCharacter(this, key);
+    this.baseScale = setupCharacter(this, key) * (def.scale || 1); // scale в locations.js — ниже/выше остальных
     this.type = CHAR_META[key].type;
     this.idleType = this.type === 'idle' || this.type === 'npc';
     this.talking = false;

@@ -1,27 +1,71 @@
 {
-  "npc": { "id": "narrator", "name": "Рассказчица", "sprite": "storyteller" },
+  "npc": {
+    "id": "narrator",
+    "name": "Рассказчица",
+    "sprite": "storyteller"
+  },
   "dialogues": {
     "finale": {
-      "when": { "notFlag": "finale_seen" },
+      "when": {
+        "notFlag": "finale_seen"
+      },
       "setFlag": "finale_seen",
       "event": "finale:wish",
       "lines": [
-        { "speaker": "narrator", "text": "Ты дошёл! Все уже здесь.", "draft": true },
-        { "speaker": "friends", "text": "С ДНЁМ РОЖДЕНИЯ, ЭРЖАН!!! 🎉", "event": "finale:cheer", "draft": true },
-        { "speaker": "narrator", "text": "Смотри, какой торт 🎂 Но прежде чем задуть свечи — загадай желание.", "draft": true }
+        {
+          "speaker": "narrator",
+          "text": "Ты дошёл! Все уже здесь.",
+          "draft": true
+        },
+        {
+          "speaker": "friends",
+          "text": "С ДНЁМ РОЖДЕНИЯ, ЭРЖАН!!! 🎉",
+          "event": "finale:cheer",
+          "draft": true
+        },
+        {
+          "speaker": "narrator",
+          "text": "Смотри, какой торт 🎂 Но прежде чем задуть свечи — загадай желание.",
+          "draft": true
+        }
       ]
     },
     "wish_again": {
-      "when": { "all": [{ "flag": "finale_seen" }, { "notFlag": "wish_made" }] },
+      "when": {
+        "all": [
+          {
+            "flag": "finale_seen"
+          },
+          {
+            "notFlag": "wish_made"
+          }
+        ]
+      },
       "event": "finale:wish",
-      "lines": [{ "speaker": "narrator", "text": "Свечи ещё горят! Загадай желание 🎂", "draft": true }]
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Свечи ещё горят! Загадай желание 🎂",
+          "draft": true
+        }
+      ]
     },
     "code_again": {
-      "when": { "flag": "wish_made" },
+      "when": {
+        "flag": "wish_made"
+      },
       "event": "finale:code",
       "lines": [
-        { "speaker": "narrator", "text": "Ну что, вспомнил пароль? 😉", "draft": true },
-        { "speaker": "narrator", "text": "Подсказка к последнему символу: сколько друзей ждали тебя в парке?", "draft": true }
+        {
+          "speaker": "narrator",
+          "text": "Ну что, вспомнил пароль? 😉",
+          "draft": true
+        },
+        {
+          "speaker": "narrator",
+          "text": "Подсказка к последнему символу: сколько друзей ждали тебя в парке?",
+          "draft": true
+        }
       ]
     }
   },
@@ -29,16 +73,42 @@
     "after_wish": {
       "event": "finale:code",
       "lines": [
-        { "speaker": "friends", "text": "Урааа! 🎉", "draft": true },
-        { "speaker": "narrator", "text": "Я сделала эту игру, чтобы ты увидел, сколько людей тебя любят.", "draft": true, "todo": "речь автора" },
-        { "speaker": "narrator", "text": "С днём рождения ❤️", "draft": true, "todo": "речь автора" },
-        { "speaker": "narrator", "text": "Помнишь, ты две недели собирал пароль? Так вот, пропиши его сюда — ведь тебя ждёт кое-что 😉", "draft": true },
-        { "speaker": "narrator", "text": "Только последнего символа у тебя ещё нет. Вот загадка: сколько друзей ждали тебя в парке? Ответ и есть последний символ.", "draft": true }
+        {
+          "speaker": "friends",
+          "text": "Урааа! 🎉",
+          "draft": true
+        },
+        {
+          "speaker": "narrator",
+          "text": "Жаным менин туулган кунун  кут болсун."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Я очень рада что ты появился в моей жизни."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Желаю тебе всегда хорошего здоровья и счастья. Пусть тебя всегда преследует удача и хорошие люди!"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Я люблю тебя очень!😚😚🫂❤️"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Помнишь, ты две недели собирал пароль? Так вот, пропиши его сюда — ведь тебя ждёт кое-что 😉",
+          "draft": true
+        },
+        {
+          "speaker": "narrator",
+          "text": "Только последнего символа у тебя ещё нет. Вот загадка: сколько друзей ждали тебя в парке? Ответ и есть последний символ.",
+          "draft": true
+        }
       ]
     }
   },
   "notes": [
-    "Речь автора — ЧЕРНОВИК, заменить своими словами (строки с todo).",
+    "Речь автора в after_wish — дословно от автора, не менять.",
     "after_wish играет сцена сама — после того как задуты свечи (окно желания: Overlay.openWish).",
     "Код и приглашение в репозиторий не попадают: см. tools/encrypt-invitation.mjs."
   ]
