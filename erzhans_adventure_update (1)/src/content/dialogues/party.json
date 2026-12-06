@@ -1,0 +1,26 @@
+{
+  "npc": { "id": "narrator", "name": "Рассказчица", "sprite": "storyteller" },
+  "dialogues": {
+    "finale": {
+      "when": { "notFlag": "finale_seen" },
+      "setFlag": "finale_seen",
+      "event": "finale:code",
+      "lines": [
+        { "speaker": "narrator", "text": "Ты дошёл! Все уже здесь.", "draft": true },
+        { "speaker": "friends", "text": "С ДНЁМ РОЖДЕНИЯ, ЭРЖАН!!! 🎉", "event": "finale:cheer", "draft": true },
+        { "speaker": "narrator", "text": "Я сделала эту игру, чтобы ты увидел, сколько людей тебя любят.", "draft": true, "todo": "речь автора" },
+        { "speaker": "narrator", "text": "С днём рождения ❤️", "draft": true, "todo": "речь автора" },
+        { "speaker": "narrator", "text": "А ещё у меня для тебя есть подарок. Он заперт — нужен секретный код.", "draft": true }
+      ]
+    },
+    "code_again": {
+      "when": { "flag": "finale_seen" },
+      "event": "finale:code",
+      "lines": [{ "speaker": "narrator", "text": "Ну что, вспомнил код? 😉", "draft": true }]
+    }
+  },
+  "notes": [
+    "Речь автора — ЧЕРНОВИК, заменить своими словами (строки с todo).",
+    "Код и приглашение в репозиторий не попадают: см. tools/encrypt-invitation.mjs."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "source": "Gulmyrza-sprite-sheet.jpeg",
+ "rows": [
+  {
+   "file": "gulmyrza_row1.png",
+   "frames": 6,
+   "frameWidth": 156,
+   "frameHeight": 186
+  },
+  {
+   "file": "gulmyrza_row2.png",
+   "frames": 6,
+   "frameWidth": 155,
+   "frameHeight": 183
+  },
+  {
+   "file": "gulmyrza_row3.png",
+   "frames": 6,
+   "frameWidth": 155,
+   "frameHeight": 184
+  },
+  {
+   "file": "gulmyrza_row4.png",
+   "frames": 6,
+   "frameWidth": 154,
+   "frameHeight": 185
+  },
+  {
+   "file": "gulmyrza_row5.png",
+   "frames": 6,
+   "frameWidth": 157,
+   "frameHeight": 194
+  },
+  {
+   "file": "gulmyrza_row6.png",
+   "frames": 6,
+   "frameWidth": 154,
+   "frameHeight": 202
+  }
+ ]
+}

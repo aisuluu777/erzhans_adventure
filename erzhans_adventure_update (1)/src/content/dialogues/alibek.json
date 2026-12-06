@@ -1,0 +1,99 @@
+{
+  "npc": {
+    "id": "alibek",
+    "name": "Алибек",
+    "sprite": null
+  },
+  "idleBarks": [
+    "Эржан…",
+    "Эржан…"
+  ],
+  "quest": {
+    "id": "cola",
+    "title": "Кола, брат",
+    "steps": [
+      {
+        "id": "ask",
+        "text": "Алибек просит принести колу."
+      },
+      {
+        "id": "find",
+        "text": "Эржан ищет её в парке или ближайшем магазине."
+      },
+      {
+        "id": "pickup",
+        "text": "Подобрать бутылку.",
+        "item": "cola"
+      },
+      {
+        "id": "return",
+        "text": "Вернуться к Алибеку."
+      }
+    ],
+    "items": [
+      {
+        "id": "cola",
+        "name": "Кола"
+      }
+    ]
+  },
+  "dialogues": {
+    "intro": {
+      "when": {
+        "quest": "cola",
+        "state": "not_started"
+      },
+      "startsQuest": "cola",
+      "lines": [
+        {
+          "speaker": "alibek",
+          "text": "Эржан цвет хаки, привет!"
+        },
+        {
+          "speaker": "alibek",
+          "text": "Happy Geburtstag тебя, желаю тебе жить на 6/6 (на полную, типа. Ладно, извини)."
+        },
+        {
+          "speaker": "alibek",
+          "text": "Я тебя люблю, ты самый надёжный и искренний человек из всех, кого я встречал."
+        },
+        {
+          "speaker": "alibek",
+          "text": "Мой квест таков: Мага барып кола алып келшы"
+        }
+      ]
+    },
+    "waiting": {
+      "when": {
+        "quest": "cola",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "alibek",
+          "text": "Эржан…"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Алибек всё ещё ждёт колу. Может, в киоске в конце парка есть?",
+          "draft": true
+        }
+      ]
+    },
+    "complete": {
+      "when": {
+        "quest": "cola",
+        "state": "ready_to_turn_in"
+      },
+      "completesQuest": "cola",
+      "lines": [],
+      "action": "Алибек молча берёт колу (анимация/эмоция), задание выполнено. Реплик нет — так решил автор.",
+      "event": "emote:alibek:cola"
+    }
+  },
+  "notes": [
+    "Тексты — дословно от Алибека.",
+    "После колы Алибек ничего не говорит (решение автора).",
+    "idleBarks «Эржан…» — из сценария автора."
+  ]
+}

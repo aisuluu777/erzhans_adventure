@@ -1,0 +1,35 @@
+{
+  "npc": { "id": "levi", "name": "Леви", "sprite": "levi" },
+  "dialogues": {
+    "intro": {
+      "when": { "quest": "levi_cleanup", "state": "not_started" },
+      "startsQuest": "levi_cleanup",
+      "event": "minigame:cleanup",
+      "lines": [
+        { "speaker": "levi", "text": "Тц. Ты ещё кто?" },
+        { "speaker": "erzhan", "text": "Эржан. У меня сегодня день рождения." },
+        { "speaker": "levi", "text": "Поздравляю. А теперь посмотри под ноги." },
+        { "speaker": "levi", "text": "Эта улица — свинарник. Собери весь мусор. У тебя одна минута." }
+      ]
+    },
+    "hurry": {
+      "when": { "quest": "levi_cleanup", "state": "active", "running": true },
+      "lines": [{ "speaker": "levi", "text": "Не стой. Время идёт." }]
+    },
+    "retry": {
+      "when": { "quest": "levi_cleanup", "state": "active" },
+      "event": "minigame:cleanup",
+      "lines": [{ "speaker": "levi", "text": "Медленно. Ещё раз — и без лишних движений." }]
+    },
+    "complete": {
+      "when": { "quest": "levi_cleanup", "state": "ready_to_turn_in" },
+      "completesQuest": "levi_cleanup",
+      "lines": [
+        { "speaker": "levi", "text": "…Хм. Чисто." },
+        { "speaker": "levi", "text": "Для новобранца — неплохо." },
+        { "speaker": "levi", "text": "С днём рождения, Эржан. Не расслабляйся." }
+      ]
+    }
+  },
+  "notes": ["Все реплики — черновик Claude (фан-версия Леви). Задание — мини-игра «уборка на время»."]
+}

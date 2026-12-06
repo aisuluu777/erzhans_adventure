@@ -1,0 +1,17 @@
+{
+ "source": "Sanayat-sprite.jpeg",
+ "rows": [
+  {
+   "file": "idle_row1.png",
+   "frames": 3,
+   "frameWidth": 412,
+   "frameHeight": 417
+  },
+  {
+   "file": "idle_row2.png",
+   "frames": 3,
+   "frameWidth": 410,
+   "frameHeight": 415
+  }
+ ]
+}

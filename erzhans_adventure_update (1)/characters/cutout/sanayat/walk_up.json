@@ -1,0 +1,11 @@
+{
+ "source": "Sanayat-walk-up.jpeg",
+ "rows": [
+  {
+   "file": "walk_up_row1.png",
+   "frames": 6,
+   "frameWidth": 232,
+   "frameHeight": 527
+  }
+ ]
+}
