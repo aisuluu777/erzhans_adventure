@@ -1,0 +1,11 @@
+{
+ "source": "levi/levi_idle_src.webp",
+ "rows": [
+  {
+   "file": "idle.png",
+   "frames": 4,
+   "frameWidth": 212,
+   "frameHeight": 612
+  }
+ ]
+}

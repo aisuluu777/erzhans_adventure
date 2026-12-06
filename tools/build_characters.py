@@ -15,8 +15,15 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUT = os.path.join(ROOT, 'characters', 'cutout')
 OUT = os.path.join(ROOT, 'public', 'assets', 'characters')
-FIG_PX = 192          # высота фигуры в готовом листе, px
+FIG_PX = 384          # высота фигуры в готовом листе, px (сцены вида сбоку — персонажи крупные)
 FEET_PAD = 2          # прозрачный запас под ногами, px
+# персонажи, которые только стоят: полоса кадров idle (файл, число кадров, высота картинки / высота фигуры)
+# третье число > 1, если над головой что-то есть (у Человека-паука — шарики)
+IDLE_CHARACTERS = {
+    'elhan': ('elhan_idle/idle.png', 5, 1.0),
+    'levi': ('levi/idle.png', 4, 1.0),
+    'spiderman': ('spiderman/spiderman_idle.png', 3, 703 / 590),
+}
 COLS = ['idle', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6']
 DIRS = ['down', 'up', 'right', 'left']
 
@@ -28,11 +35,17 @@ CHARACTERS = {
         'right': ('sanayat/walk_left_row1.png', False),   # файл называется walk-left, но смотрит ВПРАВО
         'left': ('sanayat/walk_left_row1.png', True),
     },
-    'erzhan': {
-        'down': ('erzhan/erzhan_row1.png', False),
-        'up': ('erzhan/erzhan_row2.png', False),
-        'left': ('erzhan/erzhan_row3.png', False),
-        'right': ('erzhan/erzhan_row3.png', True),        # оба боковых ряда смотрят влево
+    'erzhan': {   # лист с маджента-фоном → tools/import_sheets.py → cutout/erzhan2
+        'down': ('erzhan2/down.png', False),
+        'up': ('erzhan2/up.png', False),
+        'left': ('erzhan2/left.png', False),
+        'right': ('erzhan2/left.png', True),
+    },
+    'ramazan': {
+        'down': ('ramazan/down.png', False),
+        'up': ('ramazan/up.png', False),
+        'right': ('ramazan/right.png', False),
+        'left': ('ramazan/right.png', True),
     },
     'gulmyrza': {
         'down': ('gulmyrza/gulmyrza_row1.png', False),
@@ -55,6 +68,27 @@ def split(path, n=6):
     return [s.crop((i * fw, 0, (i + 1) * fw, s.height)) for i in range(n)]
 
 
+def resize(f, scale):
+    # уменьшение — сглаженно, увеличение — «по пикселям», чтобы pixel art не мылился
+    mode = Image.LANCZOS if scale < 1 else Image.NEAREST
+    return f.resize((max(1, round(f.width * scale)), max(1, round(f.height * scale))), mode)
+
+
+def build_idle(key, path, n, extra=1.0):
+    frames = split(path, n)
+    figs = [bbox(f)[3] - bbox(f)[1] for f in frames]
+    scale = FIG_PX * extra / float(np.median(figs))
+    frames = [resize(f.crop(bbox(f)), scale) for f in frames]
+    cw = max(f.width for f in frames)
+    ch = max(f.height for f in frames) + FEET_PAD
+    sheet = Image.new('RGBA', (cw * n, ch), (0, 0, 0, 0))
+    for i, f in enumerate(frames):
+        sheet.alpha_composite(f, (i * cw + (cw - f.width) // 2, ch - FEET_PAD - f.height))
+    os.makedirs(OUT, exist_ok=True)
+    sheet.save(os.path.join(OUT, f'{key}.png'), optimize=True)
+    return dict(type='idle', frames=n, frameWidth=cw, frameHeight=ch, figure=FIG_PX, feetPad=FEET_PAD)
+
+
 def bbox(im):
     return im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
 
@@ -70,7 +104,7 @@ def build(key, spec):
     scale = FIG_PX / float(np.median(figs))
     sized = {}
     for d, frames in rows.items():
-        sized[d] = [f.resize((max(1, round(f.width * scale)), max(1, round(f.height * scale))), Image.LANCZOS) for f in frames]
+        sized[d] = [resize(f, scale) for f in frames]
 
     cw = max(f.width for fr in sized.values() for f in fr)
     # высота ячейки: от самой высокой макушки до ног
@@ -91,7 +125,7 @@ def build(key, spec):
             sheet.alpha_composite(cell, (c * cw, r * ch))
     os.makedirs(OUT, exist_ok=True)
     sheet.save(os.path.join(OUT, f'{key}.png'), optimize=True)
-    return dict(frameWidth=cw, frameHeight=ch, figure=FIG_PX, feetPad=FEET_PAD)
+    return dict(type='walk', frameWidth=cw, frameHeight=ch, figure=FIG_PX, feetPad=FEET_PAD)
 
 
 def main():
@@ -99,9 +133,13 @@ def main():
     for key, spec in CHARACTERS.items():
         meta[key] = build(key, spec)
         print(key, meta[key])
+    for key, (path, n, extra) in IDLE_CHARACTERS.items():
+        meta[key] = build_idle(key, path, n, extra)
+        print(key, meta[key])
     js = (
         '// Сгенерировано tools/build_characters.py — не править руками.\n'
-        '// Лист персонажа: 7 колонок (стоя + 6 кадров ходьбы) × 4 строки (вниз, вверх, вправо, влево).\n'
+        '// type walk: 7 колонок (стоя + 6 кадров ходьбы) × 4 строки (вниз, вверх, вправо, влево).\n'
+        '// type idle: одна строка из frames кадров (персонаж стоит на месте).\n'
         f'export const CHAR_META = {json.dumps(meta, indent=2)};\n'
     )
     open(os.path.join(ROOT, 'src', 'data', 'characters.js'), 'w').write(js)

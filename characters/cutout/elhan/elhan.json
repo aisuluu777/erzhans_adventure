@@ -1,0 +1,23 @@
+{
+ "source": "elhan/elhan_sheet_src.webp",
+ "rows": [
+  {
+   "file": "down.png",
+   "frames": 6,
+   "frameWidth": 70,
+   "frameHeight": 181
+  },
+  {
+   "file": "up.png",
+   "frames": 6,
+   "frameWidth": 69,
+   "frameHeight": 181
+  },
+  {
+   "file": "left.png",
+   "frames": 6,
+   "frameWidth": 80,
+   "frameHeight": 182
+  }
+ ]
+}
