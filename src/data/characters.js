@@ -16,6 +16,13 @@ export const CHAR_META = {
     "figure": 384,
     "feetPad": 2
   },
+  "alibek": {
+    "type": "walk",
+    "frameWidth": 192,
+    "frameHeight": 390,
+    "figure": 384,
+    "feetPad": 2
+  },
   "ramazan": {
     "type": "walk",
     "frameWidth": 184,

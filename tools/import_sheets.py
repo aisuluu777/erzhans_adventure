@@ -20,6 +20,7 @@ SHEETS = {
     'erzhan2': ('erzhan/erzhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'elhan': ('elhan/elhan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'ramazan': ('ramazan/ramazan_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'right': (2, None)}),
+    'alibek': ('alibek/alibek_sheet_src.webp', {'down': (0, None), 'up': (1, None), 'left': (2, None)}),
     'elhan_idle': ('elhan/elhan_idle_src.webp', {'idle': (0, None)}),
     'levi': ('levi/levi_idle_src.webp', {'idle': (0, None)}),
 }

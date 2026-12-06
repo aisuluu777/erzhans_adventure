@@ -41,6 +41,12 @@ CHARACTERS = {
         'left': ('erzhan2/left.png', False),
         'right': ('erzhan2/left.png', True),
     },
+    'alibek': {
+        'down': ('alibek/down.png', False),
+        'up': ('alibek/up.png', False),
+        'left': ('alibek/left.png', False),
+        'right': ('alibek/left.png', True),
+    },
     'ramazan': {
         'down': ('ramazan/down.png', False),
         'up': ('ramazan/up.png', False),
