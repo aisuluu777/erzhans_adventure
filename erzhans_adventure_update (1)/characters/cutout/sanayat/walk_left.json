@@ -1,0 +1,11 @@
+{
+ "source": "Sanayat-walk-left.jpeg",
+ "rows": [
+  {
+   "file": "walk_left_row1.png",
+   "frames": 6,
+   "frameWidth": 290,
+   "frameHeight": 656
+  }
+ ]
+}

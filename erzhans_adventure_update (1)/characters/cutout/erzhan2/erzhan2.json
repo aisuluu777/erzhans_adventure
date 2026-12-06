@@ -1,0 +1,23 @@
+{
+ "source": "erzhan/erzhan_sheet_src.webp",
+ "rows": [
+  {
+   "file": "down.png",
+   "frames": 6,
+   "frameWidth": 75,
+   "frameHeight": 183
+  },
+  {
+   "file": "up.png",
+   "frames": 6,
+   "frameWidth": 76,
+   "frameHeight": 184
+  },
+  {
+   "file": "left.png",
+   "frames": 6,
+   "frameWidth": 87,
+   "frameHeight": 183
+  }
+ ]
+}

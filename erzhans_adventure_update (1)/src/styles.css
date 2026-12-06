@@ -1,0 +1,716 @@
+:root {
+  --ink: #2b2030;
+  --cream: #f7f1e3;
+  --gold: #ffd84a;
+  --red: #e0505a;
+  --navy: #1d1a45;
+  --navy-2: #2d2a6e;
+  --panel: rgba(29, 26, 69, 0.92);
+  --pixel: 'Press Start 2P', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120e22;
+  font-family: var(--pixel);
+  color: var(--cream);
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Игровое поле 16:9: вписывается в окно, UI масштабируется вместе с ним (единицы cqw) */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  container-type: size;
+  background: #120e22;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2.2cqw;
+  margin: 0 0.2cqw;
+  padding: 0.35cqw 0.5cqw 0.25cqw;
+  text-align: center;
+  font: inherit;
+  color: var(--ink);
+  background: var(--cream);
+  border: 0.18cqw solid var(--ink);
+  border-bottom-width: 0.4cqw;
+  border-radius: 0.3cqw;
+}
+
+/* ── Кнопки и панели ── */
+.pix-btn {
+  pointer-events: auto;
+  font: inherit;
+  font-size: 1.8cqw;
+  padding: 1.3cqw 2.8cqw;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0.3cqw solid var(--ink);
+  box-shadow: inset -0.35cqw -0.35cqw 0 #d9a82a, inset 0.35cqw 0.35cqw 0 #fff1a0, 0 0.6cqw 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.pix-btn:hover,
+.pix-btn:focus-visible {
+  outline: none;
+  transform: translateY(-0.3cqw);
+  filter: brightness(1.08);
+}
+.pix-btn:focus-visible {
+  box-shadow: inset -0.35cqw -0.35cqw 0 #d9a82a, inset 0.35cqw 0.35cqw 0 #fff1a0, 0 0.6cqw 0 var(--ink), 0 0 0 0.35cqw var(--cream);
+}
+.pix-btn:active {
+  transform: translateY(0.4cqw);
+}
+.pix-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pix-btn.ghost {
+  color: var(--cream);
+  background: var(--navy-2);
+  box-shadow: inset -0.35cqw -0.35cqw 0 var(--navy), inset 0.35cqw 0.35cqw 0 #4a46a0, 0 0.6cqw 0 var(--ink);
+}
+.pix-btn.danger {
+  color: #ffd0d4;
+}
+
+.panel {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 3cqw 3.4cqw;
+  background: linear-gradient(var(--navy-2), var(--navy));
+  border: 0.35cqw solid var(--cream);
+  border-radius: 0.5cqw;
+  box-shadow: 0 0 0 0.3cqw var(--ink), 0 0.9cqw 0 0.3cqw rgba(0, 0, 0, 0.4);
+  animation: pop 0.18s steps(3);
+}
+.panel-title {
+  margin: 0;
+  font-size: 2.4cqw;
+  font-weight: normal;
+  color: var(--gold);
+  text-shadow: 0.25cqw 0.25cqw 0 var(--ink);
+}
+.panel-row {
+  display: flex;
+  gap: 1.6cqw;
+}
+
+.modal-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: rgba(10, 8, 24, 0.6);
+}
+
+/* ── Титульный экран ── */
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at center, rgba(29, 26, 69, 0.5), rgba(18, 14, 34, 0.9));
+  transition: opacity 0.35s;
+}
+.start-screen.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.start-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 1.4cqw;
+  letter-spacing: 0.15cqw;
+  opacity: 0.9;
+}
+.title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  font-size: 6.2cqw;
+  line-height: 1;
+  font-weight: normal;
+  color: var(--gold);
+  text-shadow: 0.45cqw 0.45cqw 0 var(--red), 0.9cqw 0.9cqw 0 var(--ink);
+  animation: float 2.4s steps(6) infinite;
+}
+.title span:last-child {
+  color: var(--cream);
+}
+.loading {
+  margin: 0;
+  font-size: 1.4cqw;
+  opacity: 0.8;
+}
+.start-buttons {
+  display: flex;
+  gap: 2cqw;
+}
+.controls {
+  list-style: none;
+  margin: 0;
+  padding: 1.2cqw 1.8cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  font-size: 1.15cqw;
+  line-height: 1.5;
+  background: rgba(18, 14, 34, 0.55);
+  border: 0.25cqw solid rgba(247, 241, 227, 0.5);
+}
+.touch .desktop-only {
+  display: none;
+}
+
+/* ── HUD ── */
+.hud {
+  position: absolute;
+  left: 1.6%;
+  right: 1.6%;
+  top: 2.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2cqw;
+}
+.hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8cqw;
+  max-width: 25%;
+}
+.hud-location {
+  padding: 0.7cqw 1.2cqw 0.6cqw;
+  font-size: 1.25cqw;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0.25cqw solid var(--ink);
+  box-shadow: 0 0.3cqw 0 var(--ink);
+}
+.hud-objectives {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+}
+.hud-objectives li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35cqw;
+  padding: 0.6cqw 1cqw;
+  font-size: 0.95cqw;
+  line-height: 1.4;
+  background: rgba(18, 14, 34, 0.72);
+  border-left: 0.4cqw solid var(--gold);
+}
+.hud-objectives b {
+  font-weight: normal;
+  color: var(--gold);
+}
+.hud-right {
+  display: flex;
+  gap: 0.8cqw;
+  align-items: flex-start;
+}
+.hud-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.6cqw;
+}
+.hud-items li {
+  width: 4.4cqw;
+  height: 4.4cqw;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 14, 34, 0.72);
+  border: 0.25cqw solid rgba(247, 241, 227, 0.7);
+  animation: pop 0.2s steps(3);
+}
+.hud-items img {
+  max-width: 82%;
+  max-height: 82%;
+}
+.icon-btn {
+  pointer-events: auto;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 14, 34, 0.72);
+  border: 0.25cqw solid rgba(247, 241, 227, 0.7);
+  cursor: pointer;
+}
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+}
+.pause-ico {
+  width: 1.4cqw;
+  height: 1.6cqw;
+  border-left: 0.45cqw solid var(--cream);
+  border-right: 0.45cqw solid var(--cream);
+}
+
+.timer {
+  position: absolute;
+  left: 50%;
+  top: 2.6%;
+  transform: translateX(-50%);
+  padding: 0.9cqw 1.6cqw;
+  font-size: 1.5cqw;
+  background: var(--panel);
+  border: 0.3cqw solid var(--cream);
+  box-shadow: 0 0.35cqw 0 var(--ink);
+}
+.timer.urgent {
+  color: #ffb0b6;
+  border-color: var(--red);
+  animation: blink 0.5s steps(2) infinite;
+}
+
+.notify {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1cqw 1.8cqw;
+  font-size: 1.3cqw;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 0.3cqw solid var(--gold);
+  box-shadow: 0 0.35cqw 0 var(--ink);
+  transform: translateX(-50%);
+  animation: notify 2.6s steps(8) both;
+}
+.notify b {
+  font-weight: normal;
+  color: var(--gold);
+}
+.notify-icon {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  background: center / contain no-repeat;
+}
+
+/* ── Подсказка «E» ── */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  padding: 0.8cqw 1.5cqw;
+  font-size: 1.3cqw;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 0.3cqw solid var(--cream);
+  box-shadow: 0 0.35cqw 0 var(--ink);
+  --tx: -50%;
+  animation: pop 0.15s steps(3);
+}
+
+/* ── Портрет Рассказчицы: лист из 3 кадров (картинку ставит Overlay.js) ── */
+.narrator-portrait {
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+}
+
+/* ── Окно диалога ── */
+.dialog {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 3.5%;
+  min-height: 27%;
+  display: flex;
+  gap: 2cqw;
+  padding: 2.2cqw 2.6cqw 2cqw 2cqw;
+  pointer-events: auto;
+  background: linear-gradient(var(--navy-2), var(--navy));
+  border: 0.35cqw solid var(--cream);
+  border-radius: 0.5cqw;
+  box-shadow: 0 0 0 0.3cqw var(--ink), 0 0.9cqw 0 0.3cqw rgba(0, 0, 0, 0.4);
+  animation: pop 0.15s steps(3);
+}
+.dialog-portrait {
+  flex: none;
+  align-self: flex-end;
+  width: 15cqw;
+  height: 15cqw;
+  margin: -6cqw 0 -0.4cqw;
+  background-position: center;
+  background-size: cover;
+  background-color: #3b377e;
+  border: 0.35cqw solid var(--cream);
+  box-shadow: 0 0 0 0.3cqw var(--ink);
+  image-rendering: auto;
+}
+.dialog-portrait.narrator-portrait {
+  background-color: #f3c9d2;
+  background-size: 300% 100%;
+}
+.dialog-body {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.dialog-name {
+  display: inline-block;
+  margin: -4.2cqw 0 1.2cqw;
+  padding: 0.7cqw 1.4cqw 0.6cqw;
+  font-size: 1.45cqw;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0.3cqw solid var(--ink);
+  box-shadow: 0 0.3cqw 0 var(--ink);
+}
+.dialog[data-speaker='narrator'] .dialog-name {
+  background: #f7b6c4;
+}
+.dialog[data-speaker='erzhan'] .dialog-name {
+  background: #9fe0ff;
+}
+.dialog.narration .dialog-text {
+  font-style: italic;
+  color: #d8d4f2;
+}
+.dialog-text {
+  margin: 0;
+  font-size: 1.6cqw;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.dialog-text .rest {
+  color: transparent;
+}
+.dialog-arrow {
+  position: absolute;
+  right: 2.2cqw;
+  bottom: 1.4cqw;
+  width: 0;
+  height: 0;
+  border-left: 0.9cqw solid transparent;
+  border-right: 0.9cqw solid transparent;
+  border-top: 1.1cqw solid var(--gold);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+/* ── Комментарий Рассказчицы ── */
+.toast {
+  position: absolute;
+  left: 2%;
+  bottom: 4%;
+  max-width: 52%;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1cqw 1.6cqw 1cqw 1cqw;
+  background: var(--panel);
+  border: 0.3cqw solid #f7b6c4;
+  border-radius: 0.5cqw;
+  box-shadow: 0 0.4cqw 0 var(--ink);
+  animation: pop 0.2s steps(3);
+}
+.toast-portrait {
+  flex: none;
+  width: 7.5cqw;
+  height: 7.5cqw;
+  background-color: #f3c9d2;
+  border: 0.25cqw solid var(--cream);
+}
+.toast-text {
+  margin: 0;
+  font-size: 1.2cqw;
+  line-height: 1.75;
+}
+.hint:not(.hidden) ~ .toast {
+  bottom: 13%;
+}
+
+/* ── Воспоминание ── */
+.memory-card {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  max-width: 72%;
+  padding: 3cqw 3.4cqw;
+  color: var(--ink);
+  background: #f5ecd6;
+  border: 0.4cqw solid var(--ink);
+  box-shadow: 0 0 0 0.4cqw #c9a96e, 0 1.2cqw 0 0.4cqw rgba(0, 0, 0, 0.45);
+  transform: rotate(-1deg);
+  animation: pop 0.25s steps(4);
+}
+.memory-icon {
+  width: 13cqw;
+  height: 13cqw;
+  object-fit: contain;
+  filter: drop-shadow(0.4cqw 0.4cqw 0 rgba(0, 0, 0, 0.25));
+}
+.memory-name {
+  margin: 0 0 1.4cqw;
+  font-size: 1.8cqw;
+  font-weight: normal;
+  color: #8a3a2e;
+}
+.memory-text {
+  margin: 0 0 1.6cqw;
+  font-size: 1.45cqw;
+  line-height: 1.9;
+}
+.memory-more {
+  margin: 0;
+  font-size: 1cqw;
+  opacity: 0.7;
+}
+.touch .memory-more kbd {
+  display: none;
+}
+
+/* ── Код и приглашение ── */
+.code-panel {
+  width: 52%;
+}
+.code-note {
+  margin: 0;
+  font-size: 1.15cqw;
+  line-height: 1.7;
+  text-align: center;
+  opacity: 0.9;
+}
+.code-input {
+  width: 100%;
+  padding: 1.2cqw 1.4cqw;
+  font: inherit;
+  font-size: 2cqw;
+  text-align: center;
+  letter-spacing: 0.3cqw;
+  color: var(--ink);
+  background: var(--cream);
+  border: 0.3cqw solid var(--ink);
+  outline: none;
+  user-select: text;
+}
+.code-input:focus {
+  box-shadow: 0 0 0 0.35cqw var(--gold);
+}
+.code-error {
+  margin: 0;
+  font-size: 1.15cqw;
+  color: #ffb0b6;
+}
+.shake {
+  animation: shake 0.4s steps(8);
+}
+.invitation {
+  max-width: 70%;
+  text-align: center;
+  border-color: var(--gold);
+}
+.invitation-text {
+  font-size: 1.6cqw;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+.pause-panel .pix-btn {
+  width: 100%;
+}
+
+/* ── Сенсорное управление ── */
+.touch-hidden {
+  display: none;
+}
+.stick {
+  position: absolute;
+  left: 3%;
+  bottom: 6%;
+  width: 17cqw;
+  height: 17cqw;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  background: rgba(18, 14, 34, 0.35);
+  border: 0.35cqw solid rgba(247, 241, 227, 0.55);
+}
+.stick-knob {
+  position: absolute;
+  left: 30%;
+  top: 30%;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: rgba(247, 241, 227, 0.75);
+  border: 0.3cqw solid var(--ink);
+}
+.touch-action {
+  position: absolute;
+  right: 4%;
+  bottom: 9%;
+  width: 11cqw;
+  height: 11cqw;
+  pointer-events: auto;
+  touch-action: none;
+  font: inherit;
+  font-size: 3.4cqw;
+  color: var(--ink);
+  border-radius: 50%;
+  background: var(--gold);
+  border: 0.4cqw solid var(--ink);
+  box-shadow: 0 0.6cqw 0 var(--ink);
+}
+.touch-action:active {
+  transform: translateY(0.4cqw);
+  box-shadow: 0 0.2cqw 0 var(--ink);
+}
+/* на телефоне диалог и подсказки не должны прятаться под джойстиком и кнопкой */
+.touch .hint {
+  bottom: auto;
+  top: 20%;
+}
+.touch .toast {
+  left: 50%;
+  bottom: auto;
+  top: 3%;
+  max-width: 60%;
+  transform: translateX(-50%);
+  --tx: -50%;
+}
+.touch .hud-objectives {
+  display: none;
+}
+.touch .dialog {
+  left: 22%;
+  right: 16%;
+}
+.rotate {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+  pointer-events: auto;
+  background: #120e22;
+  z-index: 10;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(var(--tx, 0), 0.8cqw);
+  }
+}
+@keyframes notify {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -1cqw);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -1cqw);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-0.6cqw);
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-1cqw);
+  }
+  50% {
+    transform: translateX(1cqw);
+  }
+  75% {
+    transform: translateX(-0.6cqw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .dialog-arrow,
+  .timer.urgent {
+    animation: none;
+  }
+}
+/* на телефоне экран маленький — текст крупнее */
+.touch .dialog-text {
+  font-size: 2.1cqw;
+}
+.touch .toast-text,
+.touch .hint {
+  font-size: 1.6cqw;
+}
+.touch .memory-text {
+  font-size: 1.9cqw;
+}

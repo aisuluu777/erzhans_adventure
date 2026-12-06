@@ -1,0 +1,41 @@
+{
+ "source": "Story-teller-spritesheet.jpeg",
+ "rows": [
+  {
+   "file": "story_teller_row1.png",
+   "frames": 6,
+   "frameWidth": 156,
+   "frameHeight": 183
+  },
+  {
+   "file": "story_teller_row2.png",
+   "frames": 6,
+   "frameWidth": 156,
+   "frameHeight": 189
+  },
+  {
+   "file": "story_teller_row3.png",
+   "frames": 6,
+   "frameWidth": 156,
+   "frameHeight": 183
+  },
+  {
+   "file": "story_teller_row4.png",
+   "frames": 6,
+   "frameWidth": 156,
+   "frameHeight": 185
+  },
+  {
+   "file": "story_teller_row5.png",
+   "frames": 8,
+   "frameWidth": 117,
+   "frameHeight": 190
+  },
+  {
+   "file": "story_teller_row6.png",
+   "frames": 8,
+   "frameWidth": 117,
+   "frameHeight": 184
+  }
+ ]
+}

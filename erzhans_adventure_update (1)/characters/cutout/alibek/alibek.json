@@ -1,0 +1,23 @@
+{
+ "source": "alibek/alibek_sheet_src.webp",
+ "rows": [
+  {
+   "file": "down.png",
+   "frames": 6,
+   "frameWidth": 81,
+   "frameHeight": 178
+  },
+  {
+   "file": "up.png",
+   "frames": 6,
+   "frameWidth": 73,
+   "frameHeight": 176
+  },
+  {
+   "file": "left.png",
+   "frames": 6,
+   "frameWidth": 88,
+   "frameHeight": 176
+  }
+ ]
+}

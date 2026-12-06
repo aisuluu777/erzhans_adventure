@@ -1,0 +1,35 @@
+{
+ "source": "Erzhan-sprite-sheet.jpeg",
+ "rows": [
+  {
+   "file": "erzhan_row1.png",
+   "frames": 6,
+   "frameWidth": 155,
+   "frameHeight": 194
+  },
+  {
+   "file": "erzhan_row2.png",
+   "frames": 6,
+   "frameWidth": 155,
+   "frameHeight": 186
+  },
+  {
+   "file": "erzhan_row3.png",
+   "frames": 6,
+   "frameWidth": 155,
+   "frameHeight": 178
+  },
+  {
+   "file": "erzhan_row4.png",
+   "frames": 6,
+   "frameWidth": 154,
+   "frameHeight": 177
+  },
+  {
+   "file": "erzhan_row5.png",
+   "frames": 4,
+   "frameWidth": 231,
+   "frameHeight": 372
+  }
+ ]
+}

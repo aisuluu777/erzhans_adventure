@@ -1,0 +1,48 @@
+{
+  "scripts": {
+    "intro": {
+      "lines": [
+        { "speaker": "narrator", "text": "Наконец-то ты проснулся, тебя кое-что ждёт." },
+        { "speaker": "narrator", "text": "Сегодня особенный день. Выходи на улицу — дверь справа.", "draft": true }
+      ]
+    },
+    "laptop": {
+      "lines": [
+        { "speaker": "narrator", "text": "На ноутбуке открыта какая-то игра… Интересно, кто её сделал? 😏", "draft": true }
+      ]
+    },
+    "cat": {
+      "lines": [{ "speaker": null, "text": "Кот довольно мурчит. Мррр…", "draft": true }]
+    },
+    "fridge": {
+      "lines": [{ "speaker": null, "text": "Холодильник с напитками. Пить пока не хочется.", "draft": true }]
+    },
+    "fridge_cola": {
+      "lines": [{ "speaker": null, "text": "В холодильнике стоит холодная кола. То, что нужно!", "draft": true }],
+      "giveItem": "cola"
+    },
+    "fridge_taken": {
+      "lines": [{ "speaker": null, "text": "Больше колы не осталось.", "draft": true }]
+    }
+  },
+  "comments": {
+    "controls": { "text": "Ходи стрелками или WASD. Говорить и брать вещи — E.", "touch": "Ходи джойстиком слева. Говорить и брать вещи — кнопка E.", "draft": true },
+    "enter_city": { "text": "Ого, вот это стена… Там кому-то нужна твоя помощь.", "once": true, "draft": true },
+    "enter_park": { "text": "Парк! Кажется, тут тебя ждут друзья.", "once": true, "draft": true },
+    "enter_party": { "text": "Все уже собрались. Подойди ко мне 😊", "once": true, "draft": true },
+    "locked_city": { "text": "Не торопись — сначала помоги ребятам на этой улице.", "draft": true },
+    "locked_park": { "text": "Рано уходить — не все друзья ещё дождались тебя.", "draft": true },
+    "city_done": { "text": "Улица спасена! Дальше — направо, в парк.", "once": true, "draft": true },
+    "park_done": { "text": "Все задания в парке выполнены! Иди направо — там сюрприз.", "once": true, "draft": true },
+    "cleanup_start": { "text": "Мусор раскидан по всей улице. Подбирай — E. Время пошло!", "once": true, "draft": true },
+    "cleanup_fail": { "text": "Время вышло… Поговори с Леви ещё раз.", "draft": true },
+    "balloons_start": { "text": "Шарики плывут над улицей. Встань под шарик и нажми E!", "once": true, "draft": true },
+    "first_memory": { "text": "Нашёл одну! Осталось ещё…", "once": true, "draft": true },
+    "idle": { "text": ["Эй, ты там уснул? 😴", "Время идёт, именинник!", "Я всё ещё здесь, если что 😉"], "draft": true }
+  },
+  "notes": [
+    "Рассказчица — девушка Эржана, аватар автора. В окне диалога — портрет (обычный / говорит / моргает).",
+    "speaker null — реплика без имени и портрета (описание действия).",
+    "Всё помеченное draft — черновики Claude, автор может переписать."
+  ]
+}

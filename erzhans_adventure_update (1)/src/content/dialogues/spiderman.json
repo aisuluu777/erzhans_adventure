@@ -1,0 +1,28 @@
+{
+  "npc": { "id": "spiderman", "name": "Человек-паук", "sprite": "spiderman" },
+  "dialogues": {
+    "intro": {
+      "when": { "quest": "spider_balloons", "state": "not_started" },
+      "startsQuest": "spider_balloons",
+      "event": "minigame:balloons",
+      "lines": [
+        { "speaker": "spiderman", "text": "Эй, привет! Ты как раз вовремя!" },
+        { "speaker": "spiderman", "text": "Хотел украсить один праздник шариками… и запутался в собственной паутине. Неловко вышло." },
+        { "speaker": "spiderman", "text": "Три шарика улетели — красный, жёлтый и синий. Поймаешь? Они где-то над улицей!" }
+      ]
+    },
+    "waiting": {
+      "when": { "quest": "spider_balloons", "state": "active" },
+      "lines": [{ "speaker": "spiderman", "text": "Они ещё где-то тут! Встань под шарик и хватай за ниточку!" }]
+    },
+    "complete": {
+      "when": { "quest": "spider_balloons", "state": "ready_to_turn_in" },
+      "completesQuest": "spider_balloons",
+      "lines": [
+        { "speaker": "spiderman", "text": "Ты справился! «Дружелюбный сосед Эржан» — звучит же? 🕸️" },
+        { "speaker": "spiderman", "text": "Подожди… так праздник — твой? С днём рождения! Увидимся там!" }
+      ]
+    }
+  },
+  "notes": ["Все реплики — черновик Claude (фан-версия Человека-паука). Задание — поймать три шарика."]
+}

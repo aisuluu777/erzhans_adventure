@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#120e22" />
+    <title>Erzhan's Adventure</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='7' width='10' height='7' fill='%23e0505a'/><rect x='7' y='7' width='2' height='7' fill='%23ffd84a'/><rect x='3' y='9' width='10' height='2' fill='%23ffd84a'/><rect x='5' y='4' width='3' height='3' fill='%23ffd84a'/><rect x='8' y='4' width='3' height='3' fill='%23ffd84a'/></svg>" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="game"></div>
+
+      <div id="ui">
+        <!-- HUD -->
+        <div id="hud" class="hud hidden">
+          <div class="hud-left">
+            <div id="hud-location" class="hud-location"></div>
+            <ul id="hud-objectives" class="hud-objectives"></ul>
+          </div>
+          <div class="hud-right">
+            <ul id="hud-items" class="hud-items" aria-label="Инвентарь"></ul>
+            <button id="pause-btn" class="icon-btn" type="button" aria-label="Пауза" title="Пауза (Esc)"><i class="pause-ico"></i></button>
+          </div>
+        </div>
+        <div id="timer" class="timer hidden"></div>
+        <div id="notify" class="notify hidden"><span id="notify-icon" class="notify-icon"></span><b id="notify-title"></b><span id="notify-text"></span></div>
+
+        <div id="hint" class="hint hidden"><kbd>E</kbd> <span id="hint-text"></span></div>
+
+        <!-- комментарий Рассказчицы (не останавливает игру) -->
+        <div id="toast" class="toast hidden" aria-live="polite">
+          <div class="toast-portrait narrator-portrait"></div>
+          <p id="toast-text" class="toast-text"></p>
+        </div>
+
+        <!-- окно диалога -->
+        <div id="dialog" class="dialog hidden" role="dialog" aria-live="polite">
+          <div id="dialog-portrait" class="dialog-portrait"></div>
+          <div class="dialog-body">
+            <div id="dialog-name" class="dialog-name"></div>
+            <p class="dialog-text"><span id="dialog-typed"></span><span id="dialog-rest" class="rest"></span></p>
+          </div>
+          <i id="dialog-arrow" class="dialog-arrow hidden"></i>
+        </div>
+
+        <!-- воспоминание о найденном предмете -->
+        <div id="memory" class="modal-back hidden">
+          <div class="memory-card">
+            <img id="memory-icon" class="memory-icon" alt="" />
+            <div>
+              <h2 id="memory-name" class="memory-name"></h2>
+              <p id="memory-text" class="memory-text"></p>
+              <p class="memory-more"><kbd>E</kbd> продолжить</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- секретный код и приглашение -->
+        <div id="code" class="modal-back hidden">
+          <form id="code-form" class="panel code-panel" autocomplete="off">
+            <h2 class="panel-title">Секретный код</h2>
+            <p id="code-note" class="code-note">Введи код, чтобы открыть подарок.</p>
+            <input id="code-input" class="code-input" type="text" maxlength="64" spellcheck="false" autocapitalize="off" aria-label="Секретный код" />
+            <p id="code-error" class="code-error hidden">Неверный код. Попробуй ещё раз.</p>
+            <div class="panel-row">
+              <button id="code-later" class="pix-btn ghost" type="button">Позже</button>
+              <button id="code-submit" class="pix-btn" type="submit">Открыть</button>
+            </div>
+          </form>
+        </div>
+        <div id="invitation" class="modal-back hidden">
+          <div class="panel invitation">
+            <p class="eyebrow">Тебе приглашение</p>
+            <div id="invitation-text" class="invitation-text"></div>
+            <button id="invitation-close" class="pix-btn" type="button">Закрыть</button>
+          </div>
+        </div>
+
+        <!-- пауза -->
+        <div id="pause" class="modal-back hidden">
+          <div class="panel pause-panel">
+            <h2 class="panel-title">Пауза</h2>
+            <button id="resume-btn" class="pix-btn" type="button">Продолжить</button>
+            <button id="sound-btn" class="pix-btn ghost" type="button">Звук: вкл</button>
+            <button id="reset-btn" class="pix-btn ghost danger" type="button">Начать заново</button>
+          </div>
+        </div>
+
+        <!-- сенсорное управление -->
+        <div id="touch" class="touch hidden">
+          <div id="stick" class="stick"><div id="stick-knob" class="stick-knob"></div></div>
+          <button id="touch-action" class="touch-action" type="button" aria-label="Действие">E</button>
+        </div>
+
+        <!-- титульный экран -->
+        <section id="start-screen" class="start-screen">
+          <div class="start-box">
+            <p class="eyebrow">Пиксельное приключение</p>
+            <h1 class="title"><span>Erzhan's</span><span>Adventure</span></h1>
+            <p id="loading" class="loading">Загрузка… 0%</p>
+            <div id="start-buttons" class="start-buttons hidden">
+              <button id="continue-btn" class="pix-btn hidden" type="button">Продолжить</button>
+              <button id="new-btn" class="pix-btn" type="button">Новая игра</button>
+            </div>
+            <ul class="controls desktop-only">
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — ходить</li>
+              <li><kbd>E</kbd> — говорить, брать · <kbd>Esc</kbd> — пауза</li>
+            </ul>
+          </div>
+        </section>
+
+        <div id="rotate" class="rotate hidden">Поверни телефон горизонтально ↻</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
