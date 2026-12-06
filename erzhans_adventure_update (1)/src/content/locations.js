@@ -13,7 +13,7 @@
 // npcs — кто стоит; dialogue — файл в content/dialogues; scale — рост относительно героя
 //   (по умолчанию NPC_SCALE из config.js: именинник выше всех); after — появляется, только когда
 //   пройден этот друг (сдано его задание, а если задания нет — с ним поговорили).
-// props — точки взаимодействия без спрайта (ноутбук, кот, холодильник): script из narrator.json,
+// props — точки взаимодействия без спрайта (ноутбук, курица, холодильник): script из narrator.json,
 //   heart — где показать сердечко.
 // items — предметы на земле; when — условие появления.
 // decor — украшения без взаимодействия (type note — бумажка на стене с надписью text).
@@ -30,7 +30,7 @@ export const LOCATIONS = {
     exits: [{ side: 'right', to: 'city', entry: 'home', requires: { flag: 'intro_done' } }],
     props: [
       { id: 'laptop', x: 1720, y: 905, script: 'laptop', label: 'посмотреть' },
-      { id: 'cat', x: 760, y: 905, script: 'cat', label: 'погладить кота', heart: { x: 760, y: 560 } },
+      { id: 'chicken', x: 760, y: 905, script: 'chicken', label: 'погладить курицу', heart: { x: 760, y: 560 } },
     ],
     onEnter: [{ script: 'intro', unless: { flag: 'intro_done' }, setFlag: 'intro_done', then: 'controls' }],
   },

@@ -11,8 +11,8 @@
         { "speaker": "narrator", "text": "На ноутбуке открыта какая-то игра… Интересно, кто её сделал? 😏", "draft": true }
       ]
     },
-    "cat": {
-      "lines": [{ "speaker": null, "text": "Кот довольно мурчит. Мррр…", "draft": true }]
+    "chicken": {
+      "lines": [{ "speaker": null, "text": "Курица довольно кудахчет. Ко-ко-ко…", "draft": true }]
     },
     "fridge": {
       "lines": [{ "speaker": null, "text": "Холодильник с напитками. Пить пока не хочется.", "draft": true }]
