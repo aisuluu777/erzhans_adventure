@@ -38,12 +38,17 @@ export default class BootScene extends Phaser.Scene {
   }
 
   // ключи: `${персонаж}:idle:${направление}` и `${персонаж}:walk:${направление}`;
-  // у idle-листов (стоят на месте) — `${персонаж}:idle`
+  // у idle-листов (стоят на месте) — `${персонаж}:idle`; у npc-листов ещё `${персонаж}:face:${направление}`
   createCharacterAnims(key) {
     const m = CHAR_META[key];
-    if (m.type === 'idle') {
-      const frames = this.anims.generateFrameNumbers(key, { start: 0, end: m.frames - 1 });
+    if (m.type === 'idle' || m.type === 'npc') {
+      const n = m.type === 'npc' ? m.idleFrames : m.frames;
+      const frames = this.anims.generateFrameNumbers(key, { start: 0, end: n - 1 });
       this.anims.create({ key: `${key}:idle`, frames: [...frames, ...frames.slice(1, -1).reverse()], frameRate: 4, repeat: -1 });
+      // npc: кадр, повёрнутый к собеседнику — `${персонаж}:face:${направление}`
+      for (const [dir, frame] of Object.entries(m.turn || {})) {
+        this.anims.create({ key: `${key}:face:${dir}`, frames: [{ key, frame }], frameRate: 1, repeat: -1 });
+      }
       return;
     }
     for (const [dir, row] of Object.entries(CHAR_ROWS)) {

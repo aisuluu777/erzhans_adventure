@@ -2,8 +2,9 @@ import Phaser from 'phaser';
 import { CHAR_META } from '../data/characters.js';
 import { setupCharacter, applyDepth, faceFrom, figureHeight } from './characterSprite.js';
 
-// NPC стоит на месте и «дышит». У листа ходьбы (type walk) поворачивается к собеседнику;
-// у idle-листа (Эльхан, Леви, Человек-паук) проигрывается анимация ожидания.
+// NPC стоит на месте и «дышит». Лист type npc (друзья, Рассказчица): анимация дыхания,
+// а в разговоре — кадр, повёрнутый к собеседнику. Лист ходьбы (type walk) поворачивается к собеседнику;
+// у idle-листа (Эльхан, Леви, Человек-паук) проигрывается только анимация ожидания.
 export default class Npc extends Phaser.GameObjects.Sprite {
   constructor(scene, def, walk) {
     const key = def.sprite || def.id;
@@ -13,7 +14,9 @@ export default class Npc extends Phaser.GameObjects.Sprite {
     this.key = key;
     this.walk = walk;
     this.baseScale = setupCharacter(this, key);
-    this.idleType = CHAR_META[key].type === 'idle';
+    this.type = CHAR_META[key].type;
+    this.idleType = this.type === 'idle' || this.type === 'npc';
+    this.talking = false;
     this.facing = def.facing || 'down';
     this.baseY = def.y;
     this.breath = Math.random() * Math.PI * 2;
@@ -31,6 +34,14 @@ export default class Npc extends Phaser.GameObjects.Sprite {
   }
 
   faceTowards(x, y) {
+    if (this.type === 'npc') {
+      // сбоку от собеседника — повернуться в профиль, иначе — лицом к зрителю
+      const dx = x - this.x;
+      const dir = Math.abs(dx) > 30 ? (dx > 0 ? 'right' : 'left') : 'down';
+      this.talking = true;
+      this.play(`${this.key}:face:${dir}`, true);
+      return;
+    }
     if (this.idleType) return;
     this.facing = faceFrom(x - this.x, (y - this.y) * 0.3);
     this.idle();
@@ -38,7 +49,9 @@ export default class Npc extends Phaser.GameObjects.Sprite {
 
   resetFacing() {
     this.facing = this.def.facing || 'down';
+    this.talking = false;
     this.idle();
+    if (this.type === 'npc') this.anims.setProgress(Math.random());
   }
 
   // небольшой «отклик» в начале разговора

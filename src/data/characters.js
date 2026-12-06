@@ -2,6 +2,7 @@
 // type walk: 7 колонок (стоя + 6 кадров ходьбы) × 4 строки (вниз, вверх, вправо, влево).
 // type idle: одна строка из frames кадров (персонаж стоит на месте).
 // type turn: одна строка, кадр на направление в порядке order (повернуть NPC к Эржану).
+// type npc: кадры 0..idleFrames-1 — дыхание, turn[направление] — номер кадра поворота.
 export const CHAR_META = {
   "sanayat": {
     "type": "walk",
@@ -189,6 +190,81 @@ export const CHAR_META = {
       "right",
       "up"
     ],
+    "frameWidth": 210,
+    "frameHeight": 578,
+    "figure": 576,
+    "feetPad": 2
+  },
+  "alibek_npc": {
+    "type": "npc",
+    "frames": 9,
+    "idleFrames": 5,
+    "turn": {
+      "down": 5,
+      "left": 6,
+      "right": 7,
+      "up": 8
+    },
+    "frameWidth": 226,
+    "frameHeight": 583,
+    "figure": 576,
+    "feetPad": 2
+  },
+  "ramazan_npc": {
+    "type": "npc",
+    "frames": 9,
+    "idleFrames": 5,
+    "turn": {
+      "down": 5,
+      "left": 6,
+      "right": 7,
+      "up": 8
+    },
+    "frameWidth": 192,
+    "frameHeight": 581,
+    "figure": 576,
+    "feetPad": 2
+  },
+  "sanayat_npc": {
+    "type": "npc",
+    "frames": 9,
+    "idleFrames": 5,
+    "turn": {
+      "down": 5,
+      "left": 6,
+      "right": 7,
+      "up": 8
+    },
+    "frameWidth": 220,
+    "frameHeight": 578,
+    "figure": 576,
+    "feetPad": 2
+  },
+  "gulmyrza_npc": {
+    "type": "npc",
+    "frames": 9,
+    "idleFrames": 5,
+    "turn": {
+      "down": 5,
+      "left": 6,
+      "right": 7,
+      "up": 8
+    },
+    "frameWidth": 216,
+    "frameHeight": 578,
+    "figure": 576,
+    "feetPad": 2
+  },
+  "narrator_npc": {
+    "type": "npc",
+    "frames": 9,
+    "idleFrames": 5,
+    "turn": {
+      "down": 5,
+      "left": 6,
+      "right": 7,
+      "up": 8
+    },
     "frameWidth": 210,
     "frameHeight": 578,
     "figure": 576,

@@ -41,6 +41,8 @@ TURN_CHARACTERS = {
     'narrator_turn': ('narrator_turn/turn.png', ['down', 'right', 'left', 'up']),
 }
 TURN_ORDER = ['down', 'left', 'right', 'up']
+# idle + разворот в одном листе (для игры): <имя>_npc
+NPC_CHARACTERS = ['alibek', 'ramazan', 'sanayat', 'gulmyrza', 'narrator']
 COLS = ['idle', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6']
 DIRS = ['down', 'up', 'right', 'left']
 
@@ -156,6 +158,25 @@ def build_turn(key, path, order):
     return dict(type='turn', frames=len(frames), order=TURN_ORDER, frameWidth=cw, frameHeight=ch, figure=fig, feetPad=FEET_PAD)
 
 
+def build_npc(key, idle_key, turn_key, meta):
+    """Лист NPC для игры: кадры idle (дыхание), затем 4 кадра поворота (TURN_ORDER) — в одной строке.
+    Обе части уже одного роста (figure), ноги — на одной линии."""
+    mi, mt = meta[idle_key], meta[turn_key]
+    a = Image.open(os.path.join(OUT, f'{idle_key}.png'))
+    b = Image.open(os.path.join(OUT, f'{turn_key}.png'))
+    frames = [a.crop((i * mi['frameWidth'], 0, (i + 1) * mi['frameWidth'], mi['frameHeight'])) for i in range(mi['frames'])]
+    frames += [b.crop((i * mt['frameWidth'], 0, (i + 1) * mt['frameWidth'], mt['frameHeight'])) for i in range(mt['frames'])]
+    cw = max(f.width for f in frames)
+    ch = max(f.height for f in frames)
+    sheet = Image.new('RGBA', (cw * len(frames), ch), (0, 0, 0, 0))
+    for i, f in enumerate(frames):
+        sheet.alpha_composite(f, (i * cw + (cw - f.width) // 2, ch - f.height))
+    sheet.save(os.path.join(OUT, f'{key}.png'), optimize=True)
+    turn = {d: mi['frames'] + i for i, d in enumerate(mt['order'])}
+    return dict(type='npc', frames=len(frames), idleFrames=mi['frames'], turn=turn,
+                frameWidth=cw, frameHeight=ch, figure=mi['figure'], feetPad=FEET_PAD)
+
+
 def bbox(im):
     return im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
 
@@ -209,11 +230,15 @@ def main():
     for key, (path, order) in TURN_CHARACTERS.items():
         meta[key] = build_turn(key, path, order)
         print(key, meta[key])
+    for name in NPC_CHARACTERS:
+        meta[f'{name}_npc'] = build_npc(f'{name}_npc', f'{name}_hd', f'{name}_turn', meta)
+        print(f'{name}_npc', meta[f'{name}_npc'])
     js = (
         '// Сгенерировано tools/build_characters.py — не править руками.\n'
         '// type walk: 7 колонок (стоя + 6 кадров ходьбы) × 4 строки (вниз, вверх, вправо, влево).\n'
         '// type idle: одна строка из frames кадров (персонаж стоит на месте).\n'
         '// type turn: одна строка, кадр на направление в порядке order (повернуть NPC к Эржану).\n'
+        '// type npc: кадры 0..idleFrames-1 — дыхание, turn[направление] — номер кадра поворота.\n'
         f'export const CHAR_META = {json.dumps(meta, indent=2)};\n'
     )
     open(os.path.join(ROOT, 'src', 'data', 'characters.js'), 'w').write(js)
