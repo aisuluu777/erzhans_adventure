@@ -676,11 +676,11 @@ export default class LocationScene extends Phaser.Scene {
     for (const d of this.loc.decor || []) {
       if (d.type !== 'note') continue;
       const g = this.add.graphics();
-      g.fillStyle(0x000000, 0.28).fillRect(-13, -15, 30, 36); // тень на стене
-      g.fillStyle(0xe4d5b5).fillRect(-15, -18, 30, 36); // бумага (тёплая, в тон заката)
-      g.fillStyle(0xcdbb98).fillTriangle(15, 10, 15, 18, 7, 18); // загнутый уголок
-      g.fillStyle(0xf1e9cf, 0.8).fillRect(-7, -22, 14, 7); // скотч
-      const t = this.add.text(0, 1, d.text, { fontFamily: '"Press Start 2P"', fontSize: '18px', color: '#2f2238' }).setOrigin(0.5);
+      g.fillStyle(0x000000, 0.28).fillRect(-17, -20, 40, 48); // тень на стене
+      g.fillStyle(0xe4d5b5).fillRect(-20, -24, 40, 48); // бумага (тёплая, в тон заката)
+      g.fillStyle(0xcdbb98).fillTriangle(20, 13, 20, 24, 9, 24); // загнутый уголок
+      g.fillStyle(0xf1e9cf, 0.8).fillRect(-9, -29, 18, 9); // скотч
+      const t = this.add.text(0, 1, d.text, { fontFamily: '"Press Start 2P"', fontSize: '24px', color: '#2f2238' }).setOrigin(0.5);
       this.add.container(d.x, d.y, [g, t]).setAngle(d.angle || 0).setDepth(4);
     }
   }
