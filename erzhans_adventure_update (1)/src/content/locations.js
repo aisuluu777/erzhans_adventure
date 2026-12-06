@@ -11,7 +11,8 @@
 // entries — где появляется герой, если пришёл из локации <ключ>.
 // exits — край карты (side) → локация to; requires — условие (см. systems/conditions.js).
 // npcs — кто стоит; dialogue — файл в content/dialogues; scale — рост относительно героя
-//   (по умолчанию NPC_SCALE из config.js: именинник выше всех).
+//   (по умолчанию NPC_SCALE из config.js: именинник выше всех); after — появляется, только когда
+//   пройден этот друг (сдано его задание, а если задания нет — с ним поговорили).
 // props — точки взаимодействия без спрайта (ноутбук, кот, холодильник): script из narrator.json,
 //   heart — где показать сердечко.
 // items — предметы на земле; when — условие появления.
@@ -54,7 +55,7 @@ export const LOCATIONS = {
     ],
     npcs: [
       { id: 'levi', dialogue: 'levi', x: 1360, y: 935 },
-      { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 930 },
+      { id: 'spiderman', dialogue: 'spiderman', x: 3080, y: 930, after: 'levi' },
     ],
     onEnter: [{ comment: 'enter_city' }],
   },
@@ -87,10 +88,10 @@ export const LOCATIONS = {
     // дерево с качелями, беседка у пруда; холодильник — в киоске
     npcs: [
       { id: 'gulmyrza', dialogue: 'gulmyrza', x: 560, y: 885, facing: 'left' },
-      { id: 'elhan', dialogue: 'elhan', x: 1600, y: 890 },
-      { id: 'sanayat', dialogue: 'sanayat', x: 2900, y: 885, facing: 'right' },
-      { id: 'alibek', dialogue: 'alibek', x: 5500, y: 885, facing: 'down' },
-      { id: 'ramazan', dialogue: 'ramazan', x: 6650, y: 890, facing: 'left' },
+      { id: 'elhan', dialogue: 'elhan', x: 1600, y: 890, after: 'gulmyrza' },
+      { id: 'sanayat', dialogue: 'sanayat', x: 2900, y: 885, facing: 'right', after: 'elhan' },
+      { id: 'alibek', dialogue: 'alibek', x: 5500, y: 885, facing: 'down', after: 'sanayat' },
+      { id: 'ramazan', dialogue: 'ramazan', x: 6650, y: 890, facing: 'left', after: 'alibek' },
     ],
     props: [{ id: 'fridge', x: 4300, y: 885, script: 'fridge', label: 'открыть холодильник' }],
     items: [

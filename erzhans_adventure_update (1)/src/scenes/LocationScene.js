@@ -49,7 +49,7 @@ export default class LocationScene extends Phaser.Scene {
     const entry = this.loc.entries[state.data.entry] || Object.values(this.loc.entries)[0];
     this.player = new Player(this, entry.x, entry.y, this.walk, entry.facing);
 
-    this.npcs = (this.loc.npcs || []).filter((d) => check(d.when)).map((d) => new Npc(this, d, this.walk));
+    this.npcs = (this.loc.npcs || []).filter((d) => this.npcVisible(d)).map((d) => new Npc(this, d, this.walk));
     this.props = this.loc.props || [];
     this.pickups = [];
     this.spawnItems();
@@ -341,6 +341,34 @@ export default class LocationScene extends Phaser.Scene {
     return out;
   }
 
+  // друг «пройден»: его задание сдано, а если задания у него нет — с ним уже поговорили
+  npcDone(id) {
+    const quest = Object.keys(QUESTS).find((q) => QUESTS[q].giver === id);
+    return quest ? quests.state(quest) === 'done' : state.flag(`talked_${id}`);
+  }
+
+  // after — NPC появляется, только когда пройден предыдущий (друзья встречаются по очереди)
+  npcVisible(d) {
+    return check(d.when) && (!d.after || this.npcDone(d.after));
+  }
+
+  // после разговора: показать тех, кто теперь может появиться
+  spawnNewNpcs() {
+    const fresh = (this.loc.npcs || []).filter((d) => !this.npcs.some((n) => n.def === d) && this.npcVisible(d));
+    for (const d of fresh) {
+      const npc = new Npc(this, d, this.walk);
+      this.npcs.push(npc);
+      npc.setAlpha(0);
+      npc.shadow.setAlpha(0);
+      this.tweens.add({ targets: [npc, npc.shadow], alpha: 1, duration: 700 });
+      this.time.delayedCall(300, () => this.sparkle(npc.x, npc.headY + 40, 8));
+    }
+    if (fresh.length) {
+      this.audio.quest();
+      this.overlay.notify('Кто-то ждёт тебя дальше', fresh[0].x > this.player.x ? 'Иди вперёд →' : '← Вернись назад');
+    }
+  }
+
   talkTo(npc) {
     const scripts = this.resolveScripts(npc.def.dialogue);
     this.player.faceTowards(npc.x, npc.y);
@@ -352,7 +380,10 @@ export default class LocationScene extends Phaser.Scene {
     }
     state.setFlag(`talked_${npc.def.id}`);
     this.confetti.explode(10, npc.x, npc.headY);
-    this.playScripts(scripts, () => npc.resetFacing());
+    this.playScripts(scripts, () => {
+      npc.resetFacing();
+      this.spawnNewNpcs();
+    });
   }
 
   useProp(p) {
